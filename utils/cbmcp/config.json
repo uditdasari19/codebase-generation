@@ -1,0 +1,72 @@
+{
+    "mcpServers": {
+      "playwright": {
+        "command": "npx",
+        "args": ["-y", "@playwright/mcp@latest", "--headless", "--vision"]
+      },
+      "sequential-thinking": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-sequential-thinking"
+        ]
+      },
+      "brave-search": {
+        "connection_type": "http"
+      },
+      "actors-mcp-server": {
+      "connection_type": "websocket"
+      },
+      "smithery-docker": {
+       "command": "npx",
+       "args": [
+         "-y",
+         "@smithery/cli@latest",
+         "run",
+         "docker-mcp",
+         "--key",
+         "YOUR_SMITHERY_API_KEY"
+       ]
+      },
+      "e2b": {
+        "connection_type":"http"
+      },
+      "gitlab": { 
+        "connection_type": "http" 
+      },
+      "kubernetes": { 
+        "connection_type": "http" 
+      },
+      "github": { 
+        "connection_type": "http"
+      },
+      "aws-kb": { 
+        "connection_type": "http"
+      },
+      "filesystem": {
+        "connection_type": "http"
+      },
+      "windows-cmd": {
+        "connection_type": "http"
+      },
+      "pandoc": {
+        "connection_type": "http"
+      },
+      "google-drive": {
+        "connection_type": "http"
+      },
+      "postgresql": {
+        "connection_type": "http"
+      },
+      "chroma": {
+        "connection_type": "http"
+      },
+      "snowflake": {
+        "connection_type": "http"
+      },
+      "cloudflare": {
+        "connection_type": "http"
+      } 
+
+    }
+  }

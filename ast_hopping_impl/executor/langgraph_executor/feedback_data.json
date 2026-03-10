@@ -1,0 +1,569 @@
+{
+  "timestamp": "2025-07-04T00:07:52.852478",
+  "source_file_path": "/mnt/c/codebase-generation/ast_hopping_impl/executor/langgraph_executor/codebase_c8693edf/calculator.py",
+  "test_file_path": null,
+  "test_feedback": {
+    "syntax_validation_failed": true,
+    "patches_applied": 1,
+    "syntax_errors": [
+      {
+        "type": "syntax_error",
+        "line": 57,
+        "column": 18,
+        "end_line": 203,
+        "end_column": 28,
+        "text": "\"\"\"A stateless utility class that performs basic arithmetic operations.\n\n    The class offers *five* public methods—:meth:`add`, :meth:`subtract`,\n    :meth:`multiply`, :meth:`exponential`, and :meth:`divide`—each of which validates its input and\n    returns the numerical result of the requested operation.  No internal\n    state is kept, making it safe to share a single instance across multiple\n    threads or async tasks.\n\n    Usage Example:\n        >>> from calculator import Calculator\n        >>> calc = Calculator()\n        >>> calc.multiply(4, 7)\n        28\n\n    Notes\n    -----\n    * All operations accept *both* ``int`` and ``float`` instances.\n    * Passing an unsupported type raises :class:`TypeError`.\n    * Division by zero raises the built-in :class:`ZeroDivisionError`.\n    \"\"\"\n\n    def __init__(self) -> None:\n        \"\"\"Initialize a ``Calculator`` instance.        The current implementation is *stateless*, however the placeholder in        the initializer makes it easier to evolve the class in the future (for        instance, by tracking an operation history).        # Currently, the calculator does not maintain any state.        # Placeholder for future enhancements (e.g., operation history).        pass\n\n    def add(self, a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n        \"\"\"Add two numbers.\n\n        Args:\n            a (int | float): The *augend*.\n            b (int | float): The *addend*.\n\n        Returns:\n            int | float: The arithmetic sum of ``a`` and ``b``.\n\n        Raises:\n            TypeError: If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.\n        \"\"\"\n        # Validate operands *before* performing the calculation to fail fast\n        # and provide a clear, domain-specific error message.\n        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n            raise TypeError(\"Both operands must be numeric (int or float)\")\n\n        # ``+`` works for both ints and floats; we still wrap it in a try/except\n        # block so we can translate *any* unexpected exception into\n        # ``CalculatorError``—this keeps the external error surface uniform.\n        try:\n            return a + b\n        except Exception as exc:\n            # Re-raise as CalculatorError for unexpected issues\n            raise CalculatorError(f\"Error adding {a} and {b}: {exc}\") from exc\n\n    def subtract(self, a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n        \"\"\"Subtract one number from another.\n\n        Args:\n            a (int | float): The *minuend*.\n            b (int | float): The *subtrahend*.\n\n        Returns:\n            int | float: The arithmetic difference ``a - b``.\n\n        Raises:\n            TypeError: If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.\n        \"\"\"\n        # Input validation mirrors that of :pymeth:`add` for consistency.\n        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n            raise TypeError(\"Both operands must be numeric (int or float)\")\n\n        try:\n            return a - b\n        except Exception as exc:\n            raise CalculatorError(f\"Error subtracting {b} from {a}: {exc}\") from exc\n\n    def multiply(self, a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n        \"\"\"Multiply two numbers.\n\n        Args:\n            a (int | float): The *multiplicand*.\n            b (int | float): The *multiplier*.\n\n        Returns:\n            int | float: The arithmetic product of ``a`` and ``b``.\n\n        Raises:\n            TypeError: If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.\n        \"\"\"\n        # Same rigorous type checking for multiplication.\n        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n            raise TypeError(\"Both operands must be numeric (int or float)\")\n\n        try:\n            return a * b\n        except Exception as exc:\n            raise CalculatorError(f\"Error multiplying {a} by {b}: {exc}\") from exc\n\n    def divide(self, a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n        \"\"\"Divide one number by another.\n\n        Args:\n            a (int | float): The *dividend*.\n            b (int | float): The *divisor*.\n\n        Returns:\n            int | float: The arithmetic quotient ``a / b``.\n\n        Raises:\n            TypeError: If either operand is not numeric.\n            ZeroDivisionError: If ``b`` is zero.\n            CalculatorError: For any unexpected internal error.\n        \"\"\"\n        # Perform explicit runtime type checking instead of relying on Python's\n        # dynamic typing to fail implicitly at arithmetic time. This gives us a\n        # predictable and *consistent* error surface across all operations.\n        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n            raise TypeError(\"Both operands must be numeric (int or float)\")\n\n        if b == 0:\n\n            # Guard against the classic *division by zero* runtime error.\n            # We raise *ZeroDivisionError* explicitly so that callers can\n            # choose to handle this case separately from other numerical\n            # issues.\n            raise ZeroDivisionError(\"Cannot divide by zero\")\n\n        try:\n            return a / b\n        except Exception as exc:\n            raise CalculatorError(f\"Error dividing {a} by {b}: {exc}\") from exc\n\n    def exponential(    self,    base: Union[int, float],    exponent: Union[int, float],) -> Union[int, float]:\n    \"\"\"Return ``base`` raised to the power of ``exponent``.\n\n    This method mirrors the rigorous input-validation semantics used by\n    the other arithmetic helpers (:py:meth:`add`, :py:meth:`subtract`,\n    :py:meth:`multiply`, and :py:meth:`divide`).  The calculation is\n    performed using the built-in ``**`` operator which delegates to C-level\n    ``pow(3)`` for performance.\n\n    Args\n    ----\n    base (int | float):\n        The base number.\n    exponent (int | float):",
+        "message": "Syntax error at line 57, column 18"
+      },
+      {
+        "type": "syntax_error",
+        "line": 79,
+        "column": 32,
+        "end_line": 201,
+        "end_column": 24,
+        "text": "\"\"\"Initialize a ``Calculator`` instance.        The current implementation is *stateless*, however the placeholder in        the initializer makes it easier to evolve the class in the future (for        instance, by tracking an operation history).        # Currently, the calculator does not maintain any state.        # Placeholder for future enhancements (e.g., operation history).        pass\n\n    def add(self, a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n        \"\"\"Add two numbers.\n\n        Args:\n            a (int | float): The *augend*.\n            b (int | float): The *addend*.\n\n        Returns:\n            int | float: The arithmetic sum of ``a`` and ``b``.\n\n        Raises:\n            TypeError: If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.\n        \"\"\"\n        # Validate operands *before* performing the calculation to fail fast\n        # and provide a clear, domain-specific error message.\n        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n            raise TypeError(\"Both operands must be numeric (int or float)\")\n\n        # ``+`` works for both ints and floats; we still wrap it in a try/except\n        # block so we can translate *any* unexpected exception into\n        # ``CalculatorError``—this keeps the external error surface uniform.\n        try:\n            return a + b\n        except Exception as exc:\n            # Re-raise as CalculatorError for unexpected issues\n            raise CalculatorError(f\"Error adding {a} and {b}: {exc}\") from exc\n\n    def subtract(self, a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n        \"\"\"Subtract one number from another.\n\n        Args:\n            a (int | float): The *minuend*.\n            b (int | float): The *subtrahend*.\n\n        Returns:\n            int | float: The arithmetic difference ``a - b``.\n\n        Raises:\n            TypeError: If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.\n        \"\"\"\n        # Input validation mirrors that of :pymeth:`add` for consistency.\n        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n            raise TypeError(\"Both operands must be numeric (int or float)\")\n\n        try:\n            return a - b\n        except Exception as exc:\n            raise CalculatorError(f\"Error subtracting {b} from {a}: {exc}\") from exc\n\n    def multiply(self, a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n        \"\"\"Multiply two numbers.\n\n        Args:\n            a (int | float): The *multiplicand*.\n            b (int | float): The *multiplier*.\n\n        Returns:\n            int | float: The arithmetic product of ``a`` and ``b``.\n\n        Raises:\n            TypeError: If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.\n        \"\"\"\n        # Same rigorous type checking for multiplication.\n        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n            raise TypeError(\"Both operands must be numeric (int or float)\")\n\n        try:\n            return a * b\n        except Exception as exc:\n            raise CalculatorError(f\"Error multiplying {a} by {b}: {exc}\") from exc\n\n    def divide(self, a: Union[int, float], b: Union[int, float]) -> Union[int, float]:\n        \"\"\"Divide one number by another.\n\n        Args:\n            a (int | float): The *dividend*.\n            b (int | float): The *divisor*.\n\n        Returns:\n            int | float: The arithmetic quotient ``a / b``.\n\n        Raises:\n            TypeError: If either operand is not numeric.\n            ZeroDivisionError: If ``b`` is zero.\n            CalculatorError: For any unexpected internal error.\n        \"\"\"\n        # Perform explicit runtime type checking instead of relying on Python's\n        # dynamic typing to fail implicitly at arithmetic time. This gives us a\n        # predictable and *consistent* error surface across all operations.\n        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):\n            raise TypeError(\"Both operands must be numeric (int or float)\")\n\n        if b == 0:\n\n            # Guard against the classic *division by zero* runtime error.\n            # We raise *ZeroDivisionError* explicitly so that callers can\n            # choose to handle this case separately from other numerical\n            # issues.\n            raise ZeroDivisionError(\"Cannot divide by zero\")\n\n        try:\n            return a / b\n        except Exception as exc:\n            raise CalculatorError(f\"Error dividing {a} by {b}: {exc}\") from exc\n\n    def exponential(    self,    base: Union[int, float],    exponent: Union[int, float],) -> Union[int, float]:\n    \"\"\"Return ``base`` raised to the power of ``exponent``.\n\n    This method mirrors the rigorous input-validation semantics used by\n    the other arithmetic helpers (:py:meth:`add`, :py:meth:`subtract`,\n    :py:meth:`multiply`, and :py:meth:`divide`).  The calculation is\n    performed using the built-in ``**`` operator which delegates to C-level\n    ``pow(3)`` for performance.\n\n    Args\n    ----\n    base (int | float):",
+        "message": "Syntax error at line 79, column 32"
+      },
+      {
+        "type": "syntax_error",
+        "line": 83,
+        "column": 12,
+        "end_line": 83,
+        "end_column": 27,
+        "text": "Add two numbers",
+        "message": "Syntax error at line 83, column 12"
+      },
+      {
+        "type": "syntax_error",
+        "line": 86,
+        "column": 41,
+        "end_line": 86,
+        "end_column": 42,
+        "text": "*",
+        "message": "Syntax error at line 86, column 41"
+      },
+      {
+        "type": "syntax_error",
+        "line": 87,
+        "column": 41,
+        "end_line": 87,
+        "end_column": 42,
+        "text": "*",
+        "message": "Syntax error at line 87, column 41"
+      },
+      {
+        "type": "syntax_error",
+        "line": 90,
+        "column": 26,
+        "end_line": 90,
+        "end_column": 47,
+        "text": "The arithmetic sum of",
+        "message": "Syntax error at line 90, column 26"
+      },
+      {
+        "type": "syntax_error",
+        "line": 90,
+        "column": 50,
+        "end_line": 90,
+        "end_column": 51,
+        "text": "a",
+        "message": "Syntax error at line 90, column 50"
+      },
+      {
+        "type": "syntax_error",
+        "line": 93,
+        "column": 24,
+        "end_line": 94,
+        "end_column": 64,
+        "text": "If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.",
+        "message": "Syntax error at line 93, column 24"
+      },
+      {
+        "type": "syntax_error",
+        "line": 111,
+        "column": 12,
+        "end_line": 111,
+        "end_column": 44,
+        "text": "Subtract one number from another",
+        "message": "Syntax error at line 111, column 12"
+      },
+      {
+        "type": "syntax_error",
+        "line": 114,
+        "column": 42,
+        "end_line": 114,
+        "end_column": 43,
+        "text": "*",
+        "message": "Syntax error at line 114, column 42"
+      },
+      {
+        "type": "syntax_error",
+        "line": 115,
+        "column": 45,
+        "end_line": 115,
+        "end_column": 46,
+        "text": "*",
+        "message": "Syntax error at line 115, column 45"
+      },
+      {
+        "type": "syntax_error",
+        "line": 118,
+        "column": 26,
+        "end_line": 118,
+        "end_column": 54,
+        "text": "The arithmetic difference ``",
+        "message": "Syntax error at line 118, column 26"
+      },
+      {
+        "type": "syntax_error",
+        "line": 121,
+        "column": 24,
+        "end_line": 122,
+        "end_column": 64,
+        "text": "If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.",
+        "message": "Syntax error at line 121, column 24"
+      },
+      {
+        "type": "syntax_error",
+        "line": 134,
+        "column": 12,
+        "end_line": 134,
+        "end_column": 32,
+        "text": "Multiply two numbers",
+        "message": "Syntax error at line 134, column 12"
+      },
+      {
+        "type": "syntax_error",
+        "line": 137,
+        "column": 47,
+        "end_line": 137,
+        "end_column": 48,
+        "text": "*",
+        "message": "Syntax error at line 137, column 47"
+      },
+      {
+        "type": "syntax_error",
+        "line": 138,
+        "column": 45,
+        "end_line": 138,
+        "end_column": 46,
+        "text": "*",
+        "message": "Syntax error at line 138, column 45"
+      },
+      {
+        "type": "syntax_error",
+        "line": 141,
+        "column": 26,
+        "end_line": 141,
+        "end_column": 51,
+        "text": "The arithmetic product of",
+        "message": "Syntax error at line 141, column 26"
+      },
+      {
+        "type": "syntax_error",
+        "line": 141,
+        "column": 54,
+        "end_line": 141,
+        "end_column": 55,
+        "text": "a",
+        "message": "Syntax error at line 141, column 54"
+      },
+      {
+        "type": "syntax_error",
+        "line": 144,
+        "column": 24,
+        "end_line": 145,
+        "end_column": 64,
+        "text": "If either operand is not numeric.\n            CalculatorError: For any unexpected internal error.",
+        "message": "Syntax error at line 144, column 24"
+      },
+      {
+        "type": "syntax_error",
+        "line": 157,
+        "column": 12,
+        "end_line": 157,
+        "end_column": 40,
+        "text": "Divide one number by another",
+        "message": "Syntax error at line 157, column 12"
+      },
+      {
+        "type": "syntax_error",
+        "line": 160,
+        "column": 43,
+        "end_line": 160,
+        "end_column": 44,
+        "text": "*",
+        "message": "Syntax error at line 160, column 43"
+      },
+      {
+        "type": "syntax_error",
+        "line": 161,
+        "column": 42,
+        "end_line": 161,
+        "end_column": 43,
+        "text": "*",
+        "message": "Syntax error at line 161, column 42"
+      },
+      {
+        "type": "syntax_error",
+        "line": 164,
+        "column": 26,
+        "end_line": 164,
+        "end_column": 52,
+        "text": "The arithmetic quotient ``",
+        "message": "Syntax error at line 164, column 26"
+      },
+      {
+        "type": "syntax_error",
+        "line": 167,
+        "column": 24,
+        "end_line": 169,
+        "end_column": 64,
+        "text": "If either operand is not numeric.\n            ZeroDivisionError: If ``b`` is zero.\n            CalculatorError: For any unexpected internal error.",
+        "message": "Syntax error at line 167, column 24"
+      },
+      {
+        "type": "syntax_error",
+        "line": 191,
+        "column": 8,
+        "end_line": 191,
+        "end_column": 14,
+        "text": "Return",
+        "message": "Syntax error at line 191, column 8"
+      },
+      {
+        "type": "syntax_error",
+        "line": 191,
+        "column": 17,
+        "end_line": 191,
+        "end_column": 21,
+        "text": "base",
+        "message": "Syntax error at line 191, column 17"
+      },
+      {
+        "type": "syntax_error",
+        "line": 191,
+        "column": 24,
+        "end_line": 191,
+        "end_column": 46,
+        "text": "raised to the power of",
+        "message": "Syntax error at line 191, column 24"
+      },
+      {
+        "type": "syntax_error",
+        "line": 191,
+        "column": 49,
+        "end_line": 191,
+        "end_column": 57,
+        "text": "exponent",
+        "message": "Syntax error at line 191, column 49"
+      },
+      {
+        "type": "syntax_error",
+        "line": 191,
+        "column": 60,
+        "end_line": 193,
+        "end_column": 9,
+        "text": "This",
+        "message": "Syntax error at line 191, column 60"
+      },
+      {
+        "type": "syntax_error",
+        "line": 193,
+        "column": 17,
+        "end_line": 193,
+        "end_column": 43,
+        "text": "mirrors the rigorous input",
+        "message": "Syntax error at line 193, column 17"
+      },
+      {
+        "type": "syntax_error",
+        "line": 193,
+        "column": 44,
+        "end_line": 193,
+        "end_column": 69,
+        "text": "validation semantics used",
+        "message": "Syntax error at line 193, column 44"
+      },
+      {
+        "type": "syntax_error",
+        "line": 194,
+        "column": 5,
+        "end_line": 195,
+        "end_column": 54,
+        "text": "the other arithmetic helpers (:py:meth:`add`, :py:meth:`subtract`,\n    :py:meth:`multiply`, and :py:meth:`divide`).  The",
+        "message": "Syntax error at line 194, column 5"
+      },
+      {
+        "type": "syntax_error",
+        "line": 194,
+        "column": 35,
+        "end_line": 194,
+        "end_column": 44,
+        "text": ":py:meth:",
+        "message": "Syntax error at line 194, column 35"
+      },
+      {
+        "type": "syntax_error",
+        "line": 194,
+        "column": 51,
+        "end_line": 194,
+        "end_column": 60,
+        "text": ":py:meth:",
+        "message": "Syntax error at line 194, column 51"
+      },
+      {
+        "type": "syntax_error",
+        "line": 195,
+        "column": 5,
+        "end_line": 195,
+        "end_column": 14,
+        "text": ":py:meth:",
+        "message": "Syntax error at line 195, column 5"
+      },
+      {
+        "type": "syntax_error",
+        "line": 195,
+        "column": 26,
+        "end_line": 195,
+        "end_column": 39,
+        "text": "and :py:meth:",
+        "message": "Syntax error at line 195, column 26"
+      },
+      {
+        "type": "syntax_error",
+        "line": 196,
+        "column": 15,
+        "end_line": 196,
+        "end_column": 30,
+        "text": "using the built",
+        "message": "Syntax error at line 196, column 15"
+      },
+      {
+        "type": "syntax_error",
+        "line": 196,
+        "column": 31,
+        "end_line": 196,
+        "end_column": 33,
+        "text": "in",
+        "message": "Syntax error at line 196, column 31"
+      },
+      {
+        "type": "syntax_error",
+        "line": 196,
+        "column": 38,
+        "end_line": 196,
+        "end_column": 68,
+        "text": "`` operator which delegates to",
+        "message": "Syntax error at line 196, column 38"
+      },
+      {
+        "type": "syntax_error",
+        "line": 197,
+        "column": 7,
+        "end_line": 197,
+        "end_column": 10,
+        "text": "pow",
+        "message": "Syntax error at line 197, column 7"
+      },
+      {
+        "type": "syntax_error",
+        "line": 202,
+        "column": 9,
+        "end_line": 202,
+        "end_column": 25,
+        "text": "The base number.",
+        "message": "Syntax error at line 202, column 9"
+      },
+      {
+        "type": "syntax_error",
+        "line": 204,
+        "column": 9,
+        "end_line": 204,
+        "end_column": 48,
+        "text": "The exponent to which *base* is raised.",
+        "message": "Syntax error at line 204, column 9"
+      },
+      {
+        "type": "syntax_error",
+        "line": 204,
+        "column": 38,
+        "end_line": 204,
+        "end_column": 40,
+        "text": "is",
+        "message": "Syntax error at line 204, column 38"
+      },
+      {
+        "type": "syntax_error",
+        "line": 209,
+        "column": 9,
+        "end_line": 209,
+        "end_column": 22,
+        "text": "The result of",
+        "message": "Syntax error at line 209, column 9"
+      },
+      {
+        "type": "syntax_error",
+        "line": 209,
+        "column": 25,
+        "end_line": 209,
+        "end_column": 29,
+        "text": "base",
+        "message": "Syntax error at line 209, column 25"
+      },
+      {
+        "type": "syntax_error",
+        "line": 209,
+        "column": 33,
+        "end_line": 209,
+        "end_column": 41,
+        "text": "exponent",
+        "message": "Syntax error at line 209, column 33"
+      },
+      {
+        "type": "syntax_error",
+        "line": 214,
+        "column": 9,
+        "end_line": 214,
+        "end_column": 18,
+        "text": "If either",
+        "message": "Syntax error at line 214, column 9"
+      },
+      {
+        "type": "syntax_error",
+        "line": 216,
+        "column": 9,
+        "end_line": 216,
+        "end_column": 15,
+        "text": "If the",
+        "message": "Syntax error at line 216, column 9"
+      },
+      {
+        "type": "syntax_error",
+        "line": 216,
+        "column": 44,
+        "end_line": 216,
+        "end_column": 53,
+        "text": "undefined",
+        "message": "Syntax error at line 216, column 44"
+      },
+      {
+        "type": "syntax_error",
+        "line": 216,
+        "column": 55,
+        "end_line": 216,
+        "end_column": 62,
+        "text": "e.g. ``",
+        "message": "Syntax error at line 216, column 55"
+      },
+      {
+        "type": "syntax_error",
+        "line": 216,
+        "column": 67,
+        "end_line": 216,
+        "end_column": 68,
+        "text": "0",
+        "message": "Syntax error at line 216, column 67"
+      },
+      {
+        "type": "syntax_error",
+        "line": 217,
+        "column": 16,
+        "end_line": 217,
+        "end_column": 25,
+        "text": "a complex",
+        "message": "Syntax error at line 217, column 16"
+      },
+      {
+        "type": "syntax_error",
+        "line": 217,
+        "column": 34,
+        "end_line": 217,
+        "end_column": 63,
+        "text": "negative base with fractional",
+        "message": "Syntax error at line 217, column 34"
+      },
+      {
+        "type": "syntax_error",
+        "line": 219,
+        "column": 9,
+        "end_line": 354,
+        "end_column": 11,
+        "text": "Propagated if the numerical result is too large to be represented.\n    CalculatorError\n        For any unexpected internal error.\n    \"\"\"\n    # Ensure numeric input types first.\n    if not isinstance(base, (int, float)) or not isinstance(exponent, (int, float)):\n        raise TypeError(\"Both operands must be numeric (int or float)\")\n\n    # Guard against undefined 0 ** 0.\n    if base == 0 and exponent == 0:\n        raise ValueError(\"0 ** 0 is undefined\")\n\n    # Prevent returning complex numbers for negative bases with\n    # non-integer (fractional) exponents.\n    if base < 0:\n        # `float.is_integer()` is available on float instances only.\n        is_integer_exponent = (\n            isinstance(exponent, int)\n            or (isinstance(exponent, float) and exponent.is_integer())\n        )\n        if not is_integer_exponent:\n            raise ValueError(\n                \"Negative base with fractional exponent results in a complex number\"\n            )\n\n    try:\n        return base ** exponent\n    except OverflowError:\n        # Re-raise so that callers can catch specifically if desired.\n        raise\n    except Exception as exc:\n        raise CalculatorError(f\"Error computing {base} ** {exponent}: {exc}\") from exc\n\n\n# ---------------------------------------------------------------------------\n# Command-line interface\n# ---------------------------------------------------------------------------\n\n\ndef main() -> None:\n    \"\"\"Simple command-line interface for interactive calculator usage.\n\n    The CLI prompts the user to choose an operation and input operands, then\n    displays the computed result. All known exceptions are caught and presented\n    with user-friendly messages. The loop continues until the user selects the\n    Exit option.\n    \"\"\"\n    calc = Calculator()\n\n    print(\"Welcome to the Calculator!\\n\")\n\n    menu = (\n        \"Select operation:\",\n        \"1 - Addition\",\n        \"2 - Subtraction\",\n        \"3 - Multiplication\",\n        \"4 - Division\",\n        \"5 - Exponential (x^y)\",\n        \"6 - Exit\",\n    )\n\n    while True:\n        # Display the menu\n        for line in menu:\n            print(line)\n\n        choice = input(\"Enter choice (1/2/3/4/5/6): \").strip()\n\n        # Handle program termination\n        if choice == \"6\":\n            print(\"Goodbye!\")\n            break\n\n        # Validate the user's menu choice – it must be one of the defined\n        # calculator operations. Anything else (besides \"6\" which is handled\n        # above) is considered invalid.\n        if choice not in {\"1\", \"2\", \"3\", \"4\", \"5\", \"6\"}:\n            print(\"Invalid choice. Please select a valid option (1-6).\\n\")\n            continue\n\n        # ------------------------------------------------------------------\n        # Exponential calculation uses *custom* prompts for base/exponent so\n        # we short-circuit here before the generic operand collection.\n        # ------------------------------------------------------------------\n        if choice == \"5\":\n            try:\n                base = float(input(\"Enter the base: \").strip())\n                exponent = float(input(\"Enter the exponent: \").strip())\n                result = calc.exponential(base, exponent)\n                print(f\"Result: {result}\\n\")\n            except ValueError:\n                print(\"Invalid numeric input. Please try again.\\n\")\n            except TypeError:\n                print(\"Operation requires numeric inputs.\\n\")\n            continue  # Return to the beginning of the loop\n\n        # ------------------------------------------------------------------\n        # Generic operand collection for addition, subtraction, multiplication\n        # and division.\n        # ------------------------------------------------------------------\n        try:\n            a = float(input(\"Enter first number: \").strip())\n            b = float(input(\"Enter second number: \").strip())\n        except ValueError:\n            print(\"Error: Please enter valid numeric values.\\n\")\n            continue\n\n        try:\n            if choice == \"1\":\n                result = calc.add(a, b)\n                op_symbol = \"+\"\n            elif choice == \"2\":\n                result = calc.subtract(a, b)\n                op_symbol = \"-\"\n            elif choice == \"3\":\n                result = calc.multiply(a, b)\n                op_symbol = \"*\"\n            elif choice == \"4\":\n                result = calc.divide(a, b)\n                op_symbol = \"/\"\n\n            print(f\"{a} {op_symbol} {b} = {result}\\n\")\n\n        except ZeroDivisionError:\n            print(\"Error: Cannot divide by zero.\\n\")\n        except TypeError as exc:\n            print(f\"Type error: {exc}\\n\")\n        except CalculatorError as exc:\n            print(f\"Calculator error: {exc}\\n\")\n        except Exception as exc:\n            print(f\"An unexpected error occurred: {exc}\\n\")\n\n\n# Allow the module to be executed as a script\nif __name__ == \"__main__\":\n    main()",
+        "message": "Syntax error at line 219, column 9"
+      },
+      {
+        "type": "syntax_error",
+        "line": 219,
+        "column": 23,
+        "end_line": 219,
+        "end_column": 36,
+        "text": "the numerical",
+        "message": "Syntax error at line 219, column 23"
+      },
+      {
+        "type": "syntax_error",
+        "line": 219,
+        "column": 47,
+        "end_line": 221,
+        "end_column": 43,
+        "text": "too large to be represented.\n    CalculatorError\n        For any unexpected internal error.",
+        "message": "Syntax error at line 219, column 47"
+      },
+      {
+        "type": "syntax_error",
+        "line": 259,
+        "column": 8,
+        "end_line": 259,
+        "end_column": 22,
+        "text": "Simple command",
+        "message": "Syntax error at line 259, column 8"
+      },
+      {
+        "type": "syntax_error",
+        "line": 259,
+        "column": 23,
+        "end_line": 261,
+        "end_column": 42,
+        "text": "line interface for interactive calculator usage.\n\n    The CLI prompts the user to choose an",
+        "message": "Syntax error at line 259, column 23"
+      },
+      {
+        "type": "syntax_error",
+        "line": 261,
+        "column": 57,
+        "end_line": 262,
+        "end_column": 59,
+        "text": "input operands, then\n    displays the computed result. All known exceptions are",
+        "message": "Syntax error at line 261, column 57"
+      },
+      {
+        "type": "syntax_error",
+        "line": 263,
+        "column": 5,
+        "end_line": 263,
+        "end_column": 14,
+        "text": "with user",
+        "message": "Syntax error at line 263, column 5"
+      },
+      {
+        "type": "syntax_error",
+        "line": 263,
+        "column": 15,
+        "end_line": 264,
+        "end_column": 17,
+        "text": "friendly messages. The loop continues until the user selects the\n    Exit option.",
+        "message": "Syntax error at line 263, column 15"
+      }
+    ],
+    "error_message": "Found 61 syntax error(s): Line 57: Syntax error at line 57, column 18; Line 79: Syntax error at line 79, column 32; Line 83: Syntax error at line 83, column 12; Line 86: Syntax error at line 86, column 41; Line 87: Syntax error at line 87, column 41; Line 90: Syntax error at line 90, column 26; Line 90: Syntax error at line 90, column 50; Line 93: Syntax error at line 93, column 24; Line 111: Syntax error at line 111, column 12; Line 114: Syntax error at line 114, column 42; Line 115: Syntax error at line 115, column 45; Line 118: Syntax error at line 118, column 26; Line 121: Syntax error at line 121, column 24; Line 134: Syntax error at line 134, column 12; Line 137: Syntax error at line 137, column 47; Line 138: Syntax error at line 138, column 45; Line 141: Syntax error at line 141, column 26; Line 141: Syntax error at line 141, column 54; Line 144: Syntax error at line 144, column 24; Line 157: Syntax error at line 157, column 12; Line 160: Syntax error at line 160, column 43; Line 161: Syntax error at line 161, column 42; Line 164: Syntax error at line 164, column 26; Line 167: Syntax error at line 167, column 24; Line 191: Syntax error at line 191, column 8; Line 191: Syntax error at line 191, column 17; Line 191: Syntax error at line 191, column 24; Line 191: Syntax error at line 191, column 49; Line 191: Syntax error at line 191, column 60; Line 193: Syntax error at line 193, column 17; Line 193: Syntax error at line 193, column 44; Line 194: Syntax error at line 194, column 5; Line 194: Syntax error at line 194, column 35; Line 194: Syntax error at line 194, column 51; Line 195: Syntax error at line 195, column 5; Line 195: Syntax error at line 195, column 26; Line 196: Syntax error at line 196, column 15; Line 196: Syntax error at line 196, column 31; Line 196: Syntax error at line 196, column 38; Line 197: Syntax error at line 197, column 7; Line 202: Syntax error at line 202, column 9; Line 204: Syntax error at line 204, column 9; Line 204: Syntax error at line 204, column 38; Line 209: Syntax error at line 209, column 9; Line 209: Syntax error at line 209, column 25; Line 209: Syntax error at line 209, column 33; Line 214: Syntax error at line 214, column 9; Line 216: Syntax error at line 216, column 9; Line 216: Syntax error at line 216, column 44; Line 216: Syntax error at line 216, column 55; Line 216: Syntax error at line 216, column 67; Line 217: Syntax error at line 217, column 16; Line 217: Syntax error at line 217, column 34; Line 219: Syntax error at line 219, column 9; Line 219: Syntax error at line 219, column 23; Line 219: Syntax error at line 219, column 47; Line 259: Syntax error at line 259, column 8; Line 259: Syntax error at line 259, column 23; Line 261: Syntax error at line 261, column 57; Line 263: Syntax error at line 263, column 5; Line 263: Syntax error at line 263, column 15",
+    "rollback_performed": true
+  },
+  "change_attempted": [
+    {
+      "id": "block:/mnt/c/codebase-generation/ast_hopping_impl/executor/langgraph_executor/codebase_c8693edf/calculator.py:2407-2821",
+      "diff": "-    def exponential(    self,    base: Union[int, float],    exponent: Union[int, float],) -> Union[int, float]:\n-        \"\"\"\n-        Calculate base raised to the power of exponent.\n-        \n-        This method computes base^exponent using Python's built-in pow() function.\n-        It supports both integer and floating-point numbers for base and exponent.\n-        \n-        Args:\n-            base (Union[int, float]): The base number to be raised to a power.\n-            exponent (Union[int, float]): The exponent to raise the base to.\n-            \n-        Returns:\n-            Union[int, float]: The result of base^exponent.\n-            \n-        Raises:\n-            CalculatorError: If the operation results in an invalid mathematical operation,\n-                           such as 0^0 or operations that would result in complex numbers.\n-            \n-        Examples:\n-            >>> calc = Calculator()\n-            >>> calc.exponential(2, 3)\n-            8\n-            >>> calc.exponential(2.5, 2)\n-            6.25\n-            >>> calc.exponential(9, 0.5)\n-            3.0\n-        \"\"\"\n-        try:\n-            # Handle the special case of 0^0 which is mathematically undefined\n-            if base == 0 and exponent == 0:\n-                raise CalculatorError(\"0^0 is undefined\")\n-            \n-            # Handle negative base with fractional exponent which would result in complex numbers\n-            if base < 0 and isinstance(exponent, float) and exponent != int(exponent):\n-                raise CalculatorError(\"Negative base with fractional exponent would result in complex number\")\n-            \n-            result = pow(base, exponent)\n-            \n-            # Check for overflow/underflow\n-            if result == float('inf') or result == float('-inf'):\n-                raise CalculatorError(\"Result is too large (overflow)\")\n-            \n-            if result == 0 and base != 0:\n-                raise CalculatorError(\"Result is too small (underflow)\")\n-            \n-            return result\n-            \n-        except (ValueError, OverflowError, ZeroDivisionError) as e:\n-            raise CalculatorError(f\"Exponential operation failed: {str(e)}\")\n-        \n-        except Exception as e:\n-            raise CalculatorError(f\"Unexpected error in exponential operation: {str(e)}\")"
+    }
+  ],
+  "change_description": "SYNTAX ERROR: Applied 1 patches to /mnt/c/codebase-generation/ast_hopping_impl/executor/langgraph_executor/codebase_c8693edf/calculator.py but syntax errors were detected. Changes have been reverted."
+}

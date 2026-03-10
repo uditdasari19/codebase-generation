@@ -1,0 +1,387 @@
+{
+  "data": {
+    "README.md": {
+      "filename": "README.md",
+      "filepath": "README.md",
+      "description": "Provides an overview of the comprehensive MLOps platform, describing its components, usage instructions, and system architecture.",
+      "programming_language": "Markdown",
+      "summary": ""
+    },
+    "requirements.txt": {
+      "filename": "requirements.txt",
+      "filepath": "requirements.txt",
+      "description": "Lists all Python packages and external dependencies required for the MLOps platform including libraries for data ingestion, model training, monitoring, and deployment.",
+      "programming_language": "Text",
+      "summary": ""
+    },
+    "Dockerfile": {
+      "filename": "Dockerfile",
+      "filepath": "Dockerfile",
+      "description": "Defines the containerization setup to deploy the MLOps platform in a consistent environment across different systems.",
+      "programming_language": "Docker",
+      "summary": "Multi-stage Dockerfile using the python:3.8-slim image to build an environment that supports machine learning development and deployment. The builder stage installs system build tools and upgrades pip before installing a comprehensive set of Python packages with strict version constraints for data science (e.g., numpy, pandas, scipy, matplotlib, seaborn), machine learning (scikit-learn, xgboost, lightgbm), deep learning (tensorflow, torch), MLOps (mlflow, dvc, wandb), data validation (great-expectations), model serving (fastapi, uvicorn), dashboarding (streamlit, plotly), and development tools (jupyterlab, pytest, black, flake8). The final stage uses a minimal runtime image, copies the Python packages and binaries from the builder, installs additional runtime dependencies (e.g., git, curl, wget, libgomp1), sets up several directories and environment variables, exposes multiple service ports (8080, 8888, 6006, 4000, 8501), and creates an entrypoint script that conditionally launches services (JupyterLab, MLflow server, TensorBoard, API via uvicorn, or Streamlit dashboard) based on the SERVICE environment variable."
+    },
+    "config": {
+      "config.yaml": {
+        "filename": "config.yaml",
+        "filepath": "config/config.yaml",
+        "description": "Holds configuration settings for the platform, including endpoints for data sources, hyperparameter defaults, deployment settings, and alert thresholds.",
+        "programming_language": "YAML",
+        "summary": "YAML-format configuration file outlining parameters for a machine learning platform, partitioned into sections for data sources, model configuration, deployment, monitoring and alerts, logging, security, and feature flags. The data_sources section specifies connection details for a database, API, and S3 storage using host details, timeouts, and environment variable placeholders for sensitive credentials. The model configuration section includes default model selection, hyperparameter settings for xgboost, random_forest, and neural_network, preprocessing strategies, and training data splits, while deployment details encompass environment designation, scaling options, Kubernetes and Docker settings, and networking probes; monitoring defines thresholds for error, latency, data drift, model performance, and resource utilization with notification configurations, and logging and security dictate output formatting, file management, authentication, encryption, and rate limiting, with feature flags provided to toggle platform functionalities."
+      }
+    },
+    "mlops": {
+      "data_ingestion": {
+        "ingestion_pipeline.py": {
+          "filename": "ingestion_pipeline.py",
+          "filepath": "mlops/data_ingestion/ingestion_pipeline.py",
+          "description": "Implements the data ingestion pipeline which handles both streaming and batch data from sources like S3, Kafka, and databases, supporting CSV, Parquet, JSON, and Avro formats.",
+          "programming_language": "Python",
+          "summary": "Python code that implements a configurable data ingestion pipeline using various third-party libraries such as boto3, Kafka, SQLAlchemy, pandas, pyarrow, fastavro, and yaml. It defines connector classes (S3Connector, KafkaConnector, DatabaseConnector) for interfacing with AWS S3, Kafka, and SQL databases, alongside parser classes (CSVParser, ParquetParser, JSONParser, AvroParser) that inherit from a FormatParser base class to handle multiple file formats. The file loads configuration parameters from a YAML file with credentials sourced from environment variables and employs extensive logging for error reporting and process tracing. The main orchestration is managed by the DataIngestionPipeline class, which implements methods for ingesting data from S3, Kafka, and databases, applying optional data transformations and writing results back to S3. Parallel processing is enabled via ThreadPoolExecutor to support simultaneous batch ingestions from multiple sources."
+        }
+      },
+      "feature_engineering": {
+        "feature_engineering.py": {
+          "filename": "feature_engineering.py",
+          "filepath": "mlops/feature_engineering/feature_engineering.py",
+          "description": "Provides functions and classes for vectorization, embedding generation, categorical encoding, numerical transformations, and automated feature selection.",
+          "programming_language": "Python",
+          "summary": "Python module in Python that provides a framework for feature engineering and data transformation using scikit-learn pipelines and transformers. It defines classes for text vectorization (via CountVectorizer, TfidfVectorizer, and HashingVectorizer), word embeddings (using gensim’s Word2Vec and FastText conditional on gensim availability), categorical encoding (via OneHotEncoder, LabelEncoder, and OrdinalEncoder), numerical scaling (using StandardScaler, MinMaxScaler, and RobustScaler), feature selection (using SelectKBest, SelectPercentile, RFE, RFECV, and VarianceThreshold), and a custom feature transformer compliant with scikit-learn’s BaseEstimator and TransformerMixin. Additionally, it provides a function to create a composite feature engineering pipeline that integrates column-specific transformations for categorical, numerical, and text features, with an optional feature selector step, leveraging imports from numpy, pandas, scikit-learn, and conditionally gensim."
+        }
+      },
+      "model_training": {
+        "training_pipeline.py": {
+          "filename": "training_pipeline.py",
+          "filepath": "mlops/model_training/training_pipeline.py",
+          "description": "Manages the model training process supporting multiple model types (neural networks, gradient boosting, SVMs, ensemble methods) with Bayesian hyperparameter optimization, and integrates feature engineering and data ingestion.",
+          "programming_language": "Python",
+          "summary": "Python source code defining a comprehensive machine learning pipeline that leverages custom model registries, hyperparameter optimization modules, and a full training pipeline architecture. It imports standard libraries (os, logging, numpy, pandas, json, time, datetime, joblib) along with scikit-learn components and external optimization libraries (hyperopt and optuna), as well as custom modules from mlops.feature_engineering.feature_engineering and mlops.data_ingestion.ingestion_pipeline. The ModelRegistry class provides static factory methods for constructing diverse models (neural networks via TensorFlow, gradient boosting via LightGBM/XGBoost/scikit-learn, SVM, and ensemble methods) configured for classification or regression tasks. The HyperparameterOptimizer class defines objective functions using both hyperopt and optuna for Bayesian parameter tuning (including special handling for TensorFlow neural networks) and model construction, while the ModelTrainingPipeline class orchestrates data ingestion (supporting S3 and database sources), feature engineering (using custom transformers and selectors), model training, evaluation (with standard metrics), and saving/loading of trained models and results."
+        }
+      },
+      "model_registry": {
+        "model_registry.py": {
+          "filename": "model_registry.py",
+          "filepath": "mlops/model_registry/model_registry.py",
+          "description": "Handles versioning and cataloging of trained models along with associated metadata, performance metrics, and lineage information for audit and reproducibility.",
+          "programming_language": "Python",
+          "summary": "Python code defining a ModelRegistry class that manages versioned machine learning models along with associated metadata, performance metrics, lineage, and tags. The implementation leverages standard libraries (os, json, datetime, uuid, logging, shutil, tempfile, and typing) along with joblib for serializing/deserializing model objects. Key methods include registering, retrieving, listing, comparing, exporting, importing, and deleting models and their versions, all maintained through a JSON-based catalog and corresponding file storage in dedicated directories. The design uses UUIDs for model IDs, ISO timestamps for logging, and structured JSON files to persist metadata, while supporting operations such as merging registries and tagging specific model versions for enhanced traceability."
+        }
+      },
+      "model_deployment": {
+        "deployment.py": {
+          "filename": "deployment.py",
+          "filepath": "mlops/model_deployment/deployment.py",
+          "description": "Manages model deployment strategies including canary, blue/green, and shadow deployments, while also supporting A/B testing for production rollouts.",
+          "programming_language": "Python",
+          "summary": "Python module defining a framework for managing machine learning model deployments using various strategies. It imports standard libraries (logging, time, random, abc, typing, enum) and a non-standard ModelRegistry from mlops.model_registry.model_registry to handle model versioning and tagging. The file specifies an enumeration DeploymentStatus and an abstract base class DeploymentStrategy—with abstract deploy and rollback methods—then implements four concrete strategies: CanaryDeployment (gradually increases new model traffic based on evaluation metrics), BlueGreenDeployment (switches traffic between two parallel environments with verification), ShadowDeployment (runs a new model in parallel to capture comparative metrics without influencing production), and ABTestDeployment (distributes traffic among variants for A/B testing with metric tracking). A DeploymentManager class is provided to instantiate, register, and manage active deployments by selecting the appropriate strategy based on an input strategy type."
+        }
+      },
+      "model_monitoring": {
+        "monitoring.py": {
+          "filename": "monitoring.py",
+          "filepath": "mlops/model_monitoring/monitoring.py",
+          "description": "Implements a monitoring system to detect data drift, concept drift, and performance degradation with automated alerting mechanisms.",
+          "programming_language": "Python",
+          "summary": "Python code implementing a modular monitoring system for ML models that includes drift detection (both data and concept drift) and performance degradation tracking. It defines a base DriftDetector class with two main implementations—DataDriftDetector, which uses statistical tests (Kolmogorov-Smirnov and Chi-square) to assess feature drift, and ConceptDriftDetector, which evaluates changes in model performance metrics using scoring functions. The file also contains a PerformanceMonitor for collecting, analyzing, and plotting performance metrics over time, and an AlertManager that supports alerting via logging, email (using SMTP and MIME libraries), and Slack (via webhook integration). A comprehensive ModelMonitoringSystem class integrates these components, interfacing with a custom ModelRegistry (imported from mlops.model_registry.model_registry) to set up monitors, perform drift and performance checks, schedule monitoring tasks, and generate detailed monitoring reports using pandas, NumPy, Matplotlib, SciPy, joblib, and standard library modules."
+        }
+      },
+      "feedback_loop": {
+        "feedback.py": {
+          "filename": "feedback.py",
+          "filepath": "mlops/feedback_loop/feedback.py",
+          "description": "Implements a feedback loop that utilizes production performance data to continuously improve model accuracy and robustness.",
+          "programming_language": "Python",
+          "summary": "Python code defining a FeedbackLoop class that orchestrates a model feedback mechanism using production data, ground truth labels, and a ModelMonitoringSystem imported from mlops.model_monitoring.monitoring. It leverages standard libraries (os, logging, json, pathlib, datetime, typing), data science libraries (pandas, numpy), and implements directory management and JSON-based metadata storage to handle production data (stored as parquet files) and retraining artifacts. Core methods include collect_production_data, analyze_performance_and_drift, should_retrain, gather_training_data, retrain_and_evaluate, deploy_model, and run_feedback_cycle, with the latter executing a complete feedback loop from data ingestion to optional retraining and deployment. The retraining and deployment methods are designed as placeholders intended for subclass-specific implementations, while the overall architecture focuses on detecting data drift, performance degradation, or concept drift to trigger model retraining based on configurable thresholds and frequencies."
+        }
+      },
+      "distributed_training": {
+        "distributed_training.py": {
+          "filename": "distributed_training.py",
+          "filepath": "mlops/distributed_training/distributed_training.py",
+          "description": "Supports distributed training for large-scale models using data parallelism and parameter server architectures to improve scalability.",
+          "programming_language": "Python",
+          "summary": "Python code defining a distributed training module that supports both PyTorch and TensorFlow backends with data-parallel and parameter server strategies. It includes a DistributedTrainer class encapsulating backend initialization, and separate internal methods (_train_pytorch_data_parallel, _train_pytorch_parameter_server, _train_tensorflow_data_parallel, and _train_tensorflow_parameter_server) to handle model training, communication, and process management using multiprocessing. The file imports non-standard modules from mlops.model_training.training_pipeline (specifically ModelTrainingPipeline and ModelRegistry) and leverages deep learning libraries (PyTorch and TensorFlow) within its backend setup. Additionally, helper functions (prepare_distributed_data, setup_tf_parameter_server, and train_distributed_model) are implemented to prepare datasets for distributed training, manage TensorFlow parameter server configurations, and integrate distributed training into an end-to-end model training pipeline."
+        }
+      },
+      "dashboard": {
+        "dashboard.py": {
+          "filename": "dashboard.py",
+          "filepath": "mlops/dashboard/dashboard.py",
+          "description": "Provides a dashboard for visualizing model metrics, data distributions, and overall system health in real time.",
+          "programming_language": "Python",
+          "summary": "Python source code that implements a real-time MLOps monitoring dashboard using Dash and Plotly with support from external modules for model registry (\"mlops.model_registry.model_registry\") and monitoring (\"mlops.model_monitoring.monitoring\"). The core structure is the MLOpsDashboard class, which initializes the dashboard layout comprising multiple tabs (Model Metrics, Data Distributions, and System Health) along with various controls (model and version selectors, time range options) and numerous Dash callbacks to dynamically update graphs (line charts, bar charts, histograms, heatmaps, and gauge indicators) based on user interaction and auto-refresh intervals. A background thread continuously collects system metrics (CPU, memory, disk, and network usage) via psutil, while helper methods retrieve and filter performance metrics, drift detection, feature distribution (with synthetic data generation for demonstration), and alert history, integrating these data sources into the dashboard's visualization components. The file ends with a main block that instantiates the dashboard and runs the Dash server, allowing real-time observation of ML model performance and system health."
+        }
+      },
+      "experiment_tracking": {
+        "experiment_tracking.py": {
+          "filename": "experiment_tracking.py",
+          "filepath": "mlops/experiment_tracking/experiment_tracking.py",
+          "description": "Tracks experiments to compare different model versions and configurations, facilitating reproducibility and informing model selection.",
+          "programming_language": "Python",
+          "summary": "Python module written in Python defines an ExperimentTracker class responsible for tracking machine learning experiments through functionalities such as creating experiments, executing training runs via an imported ModelTrainingPipeline, registering models using an imported ModelRegistry, comparing runs and configurations, and visualizing performance metrics with matplotlib and seaborn. The class manages experiment metadata via a JSON catalog stored on disk and organizes run outputs in a directory hierarchy under a specified experiments directory. Key methods include create_experiment, run_experiment (which triggers training, registers models, and saves run details), compare_runs (which aggregates run metrics into a pandas DataFrame), visualize_metrics (which plots selected metrics), get_best_model, load_best_model, list_experiments, get_experiment_details, and compare_configurations, with a utility _flatten_config to flatten nested configurations. The module's structure is heavily documented with type hints and docstrings, and it imports both standard libraries and non-standard modules from the mlops package for model training and registry management."
+        }
+      },
+      "documentation_generator": {
+        "doc_generator.py": {
+          "filename": "doc_generator.py",
+          "filepath": "mlops/documentation_generator/doc_generator.py",
+          "description": "Automatically generates technical and user documentation from the codebase to keep documentation up-to-date with system changes.",
+          "programming_language": "Python",
+          "summary": "Python source code implementing a DocumentationGenerator class that scans a directory for .py files, parses each file with Python’s ast module to extract docstrings and code structures, and generates Sphinx-compatible documentation files for both technical and user documentation. The class encapsulates methods for scanning the codebase, verifying Python packages, checking file update needs, extracting documentation and code structure, applying optional custom templates, and generating Sphinx configuration and index files, as well as separate documentation sections for module details and user guides. It uses standard libraries (os, sys, ast, shutil, subprocess, logging, pathlib, typing) and invokes external commands (sphinx-build) to automate documentation build processes. A command-line interface using argparse allows specification of source and output directories, documentation type, custom templates, and project configuration parameters."
+        }
+      },
+      "cicd": {
+        "ci_cd_pipeline.py": {
+          "filename": "ci_cd_pipeline.py",
+          "filepath": "mlops/cicd/ci_cd_pipeline.py",
+          "description": "Automates continuous integration, testing, building, and deployment processes for the platform, integrating with external CI/CD tools.",
+          "programming_language": "Python",
+          "summary": "Python module implementing a configurable CI/CD pipeline with sequential and concurrent execution support across distinct stages including setup, linting, testing, build, deployment, and notifications. It defines a PipelineStage enumeration and a PipelineConfig dataclass to encapsulate settings, while the CICDPipeline class manages execution via subprocesses with integrated timeout handling and output logging. Additional integration classes—GitHubActionsIntegration, JenkinsIntegration, and GitLabCIIntegration—provide methods to generate CI configuration files (YAML, Jenkinsfile, and GitLab CI YAML respectively) and update remote repositories through API calls (using the requests module). The file also includes helper functions to create and load a YAML-based configuration and a main() function that initializes the pipeline, executes it, generates a JSON report, and exits with an appropriate status code."
+        }
+      },
+      "security": {
+        "security.py": {
+          "filename": "security.py",
+          "filepath": "mlops/security/security.py",
+          "description": "Implements a security layer featuring role-based access control and audit logging to protect platform resources and data.",
+          "programming_language": "Python",
+          "summary": "Python module implementing a security framework with user authentication, role-based authorization, and detailed audit logging using thread-local storage and singleton patterns. It imports standard libraries such as logging, functools, datetime, json, threading, enum, and typing, and defines a Role enumeration, a User class for managing user identifiers and associated roles, and a SecurityContext class that maintains the current authenticated user per thread. Core components include an AuditLogger singleton that logs access attempts and security actions (with options for file or console output, in-memory event retention, and report generation), and a requires_roles decorator that enforces role-based access to functions by raising AuthenticationError or AuthorizationError when checks fail. The module further implements abstract and concrete access control classes (AccessRule and RoleBasedAccessRule), a Resource class for representing protected resources with dynamic rule evaluation, and a SecurityManager singleton that oversees user registration, authentication, resource management, and access verification."
+        }
+      },
+      "scheduling": {
+        "scheduler.py": {
+          "filename": "scheduler.py",
+          "filepath": "mlops/scheduling/scheduler.py",
+          "description": "Schedules and orchestrates periodic tasks such as retraining and batch inference jobs, ensuring timely updates and system responsiveness.",
+          "programming_language": "Python",
+          "summary": "Python module that defines a Scheduler class utilizing APScheduler’s BackgroundScheduler and its IntervalTrigger, CronTrigger, and DateTrigger to orchestrate periodic tasks. The Scheduler class integrates with external modules—ModelTrainingPipeline from mlops.model_training.training_pipeline and DeploymentManager from mlops.model_deployment.deployment—to schedule and execute jobs for model retraining, batch inference (including conditional data loading from local or S3 and output saving in CSV or JSON formats), and deployment monitoring with metric alerting. It provides methods to start, shutdown, pause, resume, remove, modify, and immediately trigger jobs, maintaining an internal job registry that tracks scheduled job configurations and next run times. Logging is employed throughout to record job execution status and errors, while job scheduling is managed dynamically based on trigger types specified at runtime."
+        }
+      }
+    },
+    "tests": {
+      "unit": {
+        "test_data_ingestion.py": {
+          "filename": "test_data_ingestion.py",
+          "filepath": "tests/unit/test_data_ingestion.py",
+          "description": "Contains unit tests for the data ingestion pipeline to verify proper handling of streaming and batch data from multiple sources.",
+          "programming_language": "Python",
+          "summary": "Python file written in Python implements a pytest-based test suite for components defined in the mlops.data_ingestion.ingestion_pipeline module, including connectors (S3Connector, KafkaConnector, DatabaseConnector) and file parsers (CSVParser, JSONParser, ParquetParser, AvroParser, and FormatParser for format detection). It defines fixtures for a sample pandas DataFrame and a configuration dictionary, and uses unittest.mock (patch, MagicMock) to simulate external dependencies such as boto3, kafka.KafkaConsumer, sqlalchemy, pyarrow, and fastavro. Multiple test classes (TestConnectors, TestParsers, and TestDataIngestionPipeline) verify both low-level operations (e.g., listing, reading, and writing objects) and high-level pipeline ingestion methods (including batch and streaming ingestion, as well as wrapper routing and parallel batch ingestion), ensuring correct function calls, output formats, and integration of transformation functions."
+        },
+        "test_feature_engineering.py": {
+          "filename": "test_feature_engineering.py",
+          "filepath": "tests/unit/test_feature_engineering.py",
+          "description": "Contains unit tests for the feature engineering framework, validating transformations, encoding methods, and feature selection.",
+          "programming_language": "Python",
+          "summary": "Python test code employing pytest to validate multiple custom feature engineering components from the module mlops.feature_engineering.feature_engineering. The file imports non-standard libraries including numpy, pandas, scikit-learn's make_classification, and conditionally gensim for word embeddings, and defines fixtures generating sample text, categorical, numerical, and classification datasets. Test classes verify functionalities of TextVectorizer (via count, tfidf, and hashing methods), WordEmbedder (using word2vec and fasttext methods with fit, transform, and model persistence operations), CategoricalEncoder (implementing onehot, label, and ordinal encodings with inverse transformation), NumericalTransformer (supporting standard, minmax, and robust scaling with inverse recovery), and FeatureSelector (covering k-best, percentile, RFE, and variance thresholding with support methods). Additionally, a custom feature transformer aggregates column-specific transformers and the create_feature_engineering_pipeline function integrates these components into a complete pipeline, with tests asserting output shapes, data types, and error handling for invalid method parameters."
+        },
+        "test_training_pipeline.py": {
+          "filename": "test_training_pipeline.py",
+          "filepath": "tests/unit/test_training_pipeline.py",
+          "description": "Includes unit tests for the model training pipeline, checking training routines, Bayesian hyperparameter optimization, and module integrations.",
+          "programming_language": "Python",
+          "summary": "Python test module using pytest to validate components of a machine learning training pipeline architecture imported from mlops.model_training.training_pipeline. It defines fixtures generating sample pandas DataFrame, numpy arrays, and configuration dictionaries that specify data sources, feature engineering, model parameters (including gradient boosting, SVM, neural network, and ensemble types), and hyperparameter tuning settings. The tests verify ModelRegistry’s model instantiation methods (with optional TensorFlow dependency), HyperparameterOptimizer’s initialization and optimization routines (mocking hyperopt and optuna objective functions), and ModelTrainingPipeline’s end-to-end procedures including data loading, splitting, model training, saving, and loading, with appropriate exception handling for configuration errors. Extensive use of unittest.mock patching is employed to simulate cross-validation, objective computations, and to override external dependencies."
+        },
+        "test_model_registry.py": {
+          "filename": "test_model_registry.py",
+          "filepath": "tests/unit/test_model_registry.py",
+          "description": "Contains unit tests for the model registry to ensure accurate versioning and metadata management for trained models.",
+          "programming_language": "Python",
+          "summary": "Python module written using the unittest framework that defines a TestModelRegistry class containing multiple test methods to validate the functionality of a ModelRegistry class (imported from mlops.model_registry.model_registry). The tests cover operations including model registration, retrieval (with and without versioning), listing models and versions, deletion of specific model versions or entire models, export/import of individual models and the entire registry, metadata updates, model comparisons based on metrics, tagging, and lineage retrieval, as well as error handling for nonexistent models or versions. The file imports third-party packages such as joblib, numpy, and scikit-learn’s LinearRegression to create and manipulate machine learning models, and utilizes standard libraries like tempfile, os, shutil, json, and unittest.mock to handle file operations and dependency mocking. Testing patterns include setup and teardown routines for creating temporary directories and using mock patches to simulate file system and JSON operations, ensuring isolated and reproducible tests."
+        },
+        "test_deployment.py": {
+          "filename": "test_deployment.py",
+          "filepath": "tests/unit/test_deployment.py",
+          "description": "Includes unit tests for the model deployment system that check various deployment strategies including canary and blue/green methods with A/B testing.",
+          "programming_language": "Python",
+          "summary": "Python test code using pytest and unittest.mock to validate model deployment strategies and management functionalities. The file imports non-standard classes from mlops.model_deployment.deployment, including DeploymentStatus, DeploymentStrategy, CanaryDeployment, BlueGreenDeployment, ShadowDeployment, ABTestDeployment, and DeploymentManager, and defines multiple fixtures to simulate the behavior of a model registry, as well as evaluation, verification, comparison, and tracking functions. It contains separate test classes for Canary, Blue/Green, Shadow, and A/B test deployment strategies, each verifying key methods such as deploy, rollback, routing, switching environments, and promotion, using patched methods and deterministic random behavior. Additionally, it includes tests for the DeploymentManager, ensuring correct creation, retrieval, listing, and deletion of deployments by their unique identifiers."
+        },
+        "test_monitoring.py": {
+          "filename": "test_monitoring.py",
+          "filepath": "tests/unit/test_monitoring.py",
+          "description": "Contains unit tests for the model monitoring module to verify drift detection and alerting functionalities.",
+          "programming_language": "Python",
+          "summary": "Python unit tests for a machine learning model monitoring system utilizing components imported from the custom module mlops.model_monitoring.monitoring (including DriftDetector, DataDriftDetector, ConceptDriftDetector, PerformanceMonitor, AlertManager, and ModelMonitoringSystem) are defined in this file. Multiple test classes (TestDataDriftDetector, TestConceptDriftDetector, TestPerformanceMonitor, TestAlertManager, and TestModelMonitoringSystem) verify initialization, functionality, exception handling, and integration of drift detection (both data and concept), performance degradation monitoring, and various alerting methods (logging, email via smtplib, and Slack via requests) using synthetic data and mocks. The implementation uses standard libraries (unittest, os, datetime, io) and third-party libraries (pandas, numpy) along with extensive use of mock objects to simulate external dependencies, file system operations, and plotting via matplotlib."
+        },
+        "test_feedback.py": {
+          "filename": "test_feedback.py",
+          "filepath": "tests/unit/test_feedback.py",
+          "description": "Includes unit tests for the feedback loop system to ensure production data is correctly integrated for continuous model improvement.",
+          "programming_language": "Python",
+          "summary": "Python unittest module that rigorously tests an MLOps feedback loop abstraction implemented in the FeedbackLoop class (imported from mlops.feedback_loop.feedback). It defines a TestFeedbackLoop class with setup and teardown methods that patch filesystem operations (os.path.exists, os.makedirs), JSON file handling, and pandas file I/O (to_parquet, read_parquet), and contains test methods validating core functionalities such as initialization, production data collection, performance and drift analysis, decision logic for retraining based on performance degradation, data drift, and concept drift thresholds, and aggregation of training data from multiple batches. Additionally, tests cover both base (NotImplementedError–raising) and custom subclass implementations of retrain_and_evaluate and deploy_model, as well as comprehensive simulation of the full feedback cycle via the run_feedback_cycle method using patch decorators and patch.object to mock external dependencies including the monitoring system."
+        },
+        "test_distributed_training.py": {
+          "filename": "test_distributed_training.py",
+          "filepath": "tests/unit/test_distributed_training.py",
+          "description": "Contains unit tests for the distributed training module, validating the data parallelism and parameter server strategies.",
+          "programming_language": "Python",
+          "summary": "Python source file employing the unittest framework and pytest for mocking to test the distributed training components from the mlops.distributed_training.distributed_training module. It defines test classes (TestDistributedTrainer, TestHelperFunctions, TestNeuralNetwork) that validate the DistributedTrainer class’s initialization, error handling, and correct method dispatch for various configuration strategies (data_parallel and parameter_server for both PyTorch and TensorFlow), as well as helper functions for distributed data preparation and TensorFlow parameter server setup, and a simple neural network model built using torch.nn layers. Imports include standard libraries (unittest, os), numpy, pytest, and unittest.mock utilities (patch, MagicMock), along with non-standard modules such as torch and tensorflow (via patching) and internal components (DistributedTrainer, prepare_distributed_data, setup_tf_parameter_server, train_distributed_model, NeuralNetwork), with tests leveraging method patching to simulate and verify expected behavior and interactions."
+        },
+        "test_dashboard.py": {
+          "filename": "test_dashboard.py",
+          "filepath": "tests/unit/test_dashboard.py",
+          "description": "Includes unit tests for the dashboard to ensure accurate visualization of model metrics, data distributions, and system health.",
+          "programming_language": "Python",
+          "summary": "Language: Python. The file defines a unittest.TestCase subclass to validate a dashboard web application built using the Dash framework and Plotly, specifically testing the MLOpsDashboard class and create_dashboard factory function from the mlops.dashboard.dashboard module. It employs unittest.mock's MagicMock and patch to simulate external dependencies (model_registry and monitoring_system), intercept background thread starts, and control time for interval-based auto-refresh testing. The tests verify core functionalities including proper initialization, layout structure (with html.Div, dcc.Tabs, dcc.Interval), callback registration via the app's callback_map, server run behavior, and the accuracy of visualizations generated for model metrics, data distributions, and system health through Plotly figures."
+        },
+        "test_experiment_tracking.py": {
+          "filename": "test_experiment_tracking.py",
+          "filepath": "tests/unit/test_experiment_tracking.py",
+          "description": "Contains unit tests for the experiment tracking module to verify comparison of different model versions and configuration tracking.",
+          "programming_language": "Python",
+          "summary": "Python unittest code designed to test a custom ExperimentTracker class from the mlops.experiment_tracking.experiment_tracking module. The file sets up a controlled testing environment using setUp and tearDown methods that patch os.path.exists, file I/O via builtins.open, and other external dependencies such as ModelRegistry and matplotlib plotting functions. It defines tests for core ExperimentTracker functionality, including comparing runs (with metrics and configurations), determining and loading the best model based on specific criteria, flattening nested configuration dictionaries, and proper error handling when experiments or runs are missing, often validating output via pandas DataFrames. The tests simulate experiment catalog JSON data with various nested structures, validate expected DataFrame structures and values, and ensure that exceptions are raised under erroneous input conditions."
+        },
+        "test_doc_generator.py": {
+          "filename": "test_doc_generator.py",
+          "filepath": "tests/unit/test_doc_generator.py",
+          "description": "Includes unit tests for the documentation generator to ensure comprehensive and accurate technical documentation generation.",
+          "programming_language": "Python",
+          "summary": "Python file implementing a comprehensive Pytest test suite for a DocumentationGenerator class (imported from mlops.documentation_generator.doc_generator) that automates documentation generation from source code. It defines multiple pytest fixtures (for temporary directories, sample Python modules with various docstring scenarios, and package structures) and contains a test class with methods that validate core functionalities such as initialization, file system scanning for Python files, package detection via __init__.py presence, timestamp-based update verification, extraction of docstrings and code structure (including special reStructuredText directives), generation of Sphinx configuration and index files, and building documentation via subprocess calls. The tests also simulate both technical and user documentation generation workflows, handle edge cases (empty files, malformed Python code, permission errors), and employ extensive mocking of functions like shutil.copytree, os.makedirs, builtins.open, and subprocess.run to isolate and verify behavior."
+        },
+        "test_ci_cd_pipeline.py": {
+          "filename": "test_ci_cd_pipeline.py",
+          "filepath": "tests/unit/test_ci_cd_pipeline.py",
+          "description": "Contains unit tests for the CI/CD pipeline to validate the integration of testing, building, and deployment processes.",
+          "programming_language": "Python",
+          "summary": "Python unit tests using the unittest framework validate a CI/CD pipeline implementation defined in the mlops.cicd.ci_cd_pipeline module. The file tests a PipelineStage enumeration, a PipelineConfig dataclass, and a CICDPipeline class that executes commands for CI/CD stages (setup, lint, test, build, deploy, notify) with both sequential and concurrent execution using ThreadPoolExecutor, including report generation in JSON and YAML formats. It also verifies integration modules for GitHub Actions, Jenkins, and GitLab CI by testing workflow or configuration file generation, updates via HTTP requests, and file I/O operations, and additionally covers utility functions create_ci_cd_config and load_ci_cd_config along with a main function that orchestrates pipeline execution and exit behavior."
+        },
+        "test_security.py": {
+          "filename": "test_security.py",
+          "filepath": "tests/unit/test_security.py",
+          "description": "Includes unit tests for the security module to verify proper role-based access controls and audit logging mechanisms.",
+          "programming_language": "Python",
+          "summary": "Python unit tests utilizing the unittest and unittest.mock modules validate components from the mlops.security.security package, including classes such as User, SecurityContext, AuditLogger (enforcing a singleton pattern and file logging), Resource, SecurityManager, and related exceptions (SecurityException, AuthenticationError, AuthorizationError), as well as the requires_roles decorator and AccessRule abstractions (with a concrete RoleBasedAccessRule implementation). Tests assess core functionalities like user initialization, role verification (has_role and has_any_role), thread-local management of the current user, logging of access events (both in-memory and to temporary files), and generation of access reports with filtering capabilities based on time and outcome. The access control mechanisms are further validated by simulating authorized, unauthorized, and unauthenticated scenarios using the requires_roles decorator, while also verifying that Resources correctly aggregate and evaluate multiple access rules. SecurityManager functionality is exercised through tests for user registration, role updates, authentication, logout processes, resource registration, access checks, and delegation to the AuditLogger for report generation, ensuring consistent singleton behavior and proper logging across operations."
+        },
+        "test_scheduler.py": {
+          "filename": "test_scheduler.py",
+          "filepath": "tests/unit/test_scheduler.py",
+          "description": "Contains unit tests for the scheduling system to ensure correct scheduling of retraining and batch inference jobs.",
+          "programming_language": "Python",
+          "summary": "Python unit tests using the unittest framework are defined to rigorously exercise a Scheduler class from the mlops.scheduling.scheduler module. The tests use unittest.mock.patch and MagicMock to replace dependencies including BackgroundScheduler, ModelTrainingPipeline, and DeploymentManager, allowing isolation of the Scheduler's functionality. Test cases cover initialization, starting, shutdown, and scheduling of various job types (retraining, batch inference, deployment monitoring) with different trigger types (interval, cron, date), as well as operations like pausing, resuming, modifying, and immediate execution of jobs, while also validating error handling for invalid triggers or nonexistent jobs."
+        }
+      },
+      "integration": {
+        "test_pipeline_integration.py": {
+          "filename": "test_pipeline_integration.py",
+          "filepath": "tests/integration/test_pipeline_integration.py",
+          "description": "Performs integration testing across data ingestion, training, model registry, deployment, and monitoring components to validate end-to-end pipeline functionality.",
+          "programming_language": "Python",
+          "summary": "Python-based integration tests using pytest for an MLOps pipeline are defined, incorporating custom modules such as DataIngestionPipeline (mlops.data_ingestion.ingestion_pipeline), ModelTrainingPipeline (mlops.model_training.training_pipeline), ModelRegistry (mlops.model_registry.model_registry), DeploymentManager and CanaryDeployment (mlops.model_deployment.deployment), and ModelMonitoringSystem (mlops.model_monitoring.monitoring). Pytest fixtures generate synthetic test data (using numpy and pandas) and temporary directories (via tempfile) to support tests that cover the entire pipeline: data ingestion (with S3Connector mocked for S3 interactions), model training (with load/save model methods patched), model registration (involving model file saving/loading), model deployment (using canary deployment strategies and evaluation mocks), and model monitoring (employing simulated data drift and performance degradation detectors). The tests employ extensive mocking (from unittest.mock) to simulate external dependencies and to verify that key pipeline functions are triggered correctly and produce expected outputs. Each integration test function orchestrates a sequential workflow of pipeline steps, ensuring that the interconnected components function cohesively from data ingestion all the way to monitoring and reporting."
+        }
+      }
+    },
+    "benchmarks": {
+      "benchmark_model_training.py": {
+        "filename": "benchmark_model_training.py",
+        "filepath": "benchmarks/benchmark_model_training.py",
+        "description": "Benchmarks the performance of the model training pipeline by measuring training time and resource utilization across various model types.",
+        "programming_language": "Python",
+        "summary": "The Python script implements a benchmarking framework for machine learning model training pipelines, incorporating resource utilization tracking and performance evaluation. It imports standard modules (os, time, logging, threading, json, datetime), data science libraries (numpy, pandas, matplotlib), system utilities (psutil), and a custom training pipeline module (mlops.model_training.training_pipeline containing ModelRegistry, HyperparameterOptimizer, and ModelTrainingPipeline). The core components are the ResourceMonitor class, which continuously samples CPU and memory usage on a separate thread, and the ModelTrainingBenchmark class, which configures multiple model types (e.g., neural_network, lightgbm, xgboost, svm, ensemble), orchestrates training via the external pipeline, collects results (including training time and resource metrics), and provides methods to save benchmark results to JSON, generate visualizations with matplotlib, and create a comprehensive markdown report. The main() function ties these components together by executing the benchmarking process when the script is run directly."
+      }
+    },
+    "examples": {
+      "ingestion_example.py": {
+        "filename": "ingestion_example.py",
+        "filepath": "examples/ingestion_example.py",
+        "description": "Demonstrates how to use the data ingestion pipeline to process both streaming and batch data from multiple sources.",
+        "programming_language": "Python",
+        "summary": "Python 3 script demonstrating a data ingestion pipeline capable of processing both batch and streaming data from multiple external sources using the DataIngestionPipeline class imported from mlops.data_ingestion.ingestion_pipeline. The file defines several transformation functions, including one to enrich sales data (calculating total sales, adding timestamps, and categorizing sales) and another to filter and clean event data (removing null values and converting event times), which are passed as callbacks to the pipeline methods. It implements demonstration functions for S3 batch ingestion (using custom CSV parser arguments), database batch ingestion (executing a SQL query and transforming customer data), Kafka stream ingestion (run within a ThreadPoolExecutor for a specified duration), and parallel batch ingestion across multiple sources with custom metadata attachment. The script incorporates structured logging, exception handling, and configuration dictionaries to define source, target, and parser settings for each ingestion scenario, with the main() function orchestrating the overall demonstration."
+      },
+      "feature_engineering_example.py": {
+        "filename": "feature_engineering_example.py",
+        "filepath": "examples/feature_engineering_example.py",
+        "description": "Shows example usage of the feature engineering framework for performing vectorization, encoding, and automated feature selection.",
+        "programming_language": "Python",
+        "summary": "Python script written in Python that generates a synthetic dataset with mixed numerical, categorical, and text features for binary classification, and then applies a series of feature engineering steps using both standard libraries (pandas, numpy, scikit-learn) and custom utilities imported from mlops.feature_engineering.feature_engineering (including TextVectorizer, WordEmbedder, CategoricalEncoder, NumericalTransformer, FeatureSelector, CustomFeatureTransformer, create_feature_engineering_pipeline, and the GENSIM_AVAILABLE flag). The code creates 500 samples with attributes such as age, income, gender, education, and feedback, constructs a binary target based on age and income thresholds, and splits the data into training and test sets. It demonstrates various preprocessing examples including TF-IDF text vectorization, conditional word embedding with word2vec, one-hot and label categorical encodings, standard and robust numerical scaling, and feature selection using k-best and recursive feature elimination strategies. The script further develops integrated feature engineering pipelines for comprehensive data transformation and validates the pipeline outputs by training and evaluating logistic regression models using the transformed data."
+      },
+      "training_pipeline_example.py": {
+        "filename": "training_pipeline_example.py",
+        "filepath": "examples/training_pipeline_example.py",
+        "description": "Provides an example of the training pipeline in action, demonstrating model training with Bayesian hyperparameter optimization.",
+        "programming_language": "Python",
+        "summary": "Python script that demonstrates a model training pipeline using a locally imported ModelTrainingPipeline class from mlops.model_training.training_pipeline and external modules such as numpy, pandas, scikit-learn, and logging. The script loads the Iris dataset via scikit-learn, converts it to a CSV file, and defines a detailed configuration dictionary for pipeline execution, specifying parameters for data ingestion, feature engineering with standard scaling and percentile-based feature selection, and three classification models (gradient boosting with LightGBM using hyperopt, SVM using optuna, and a neural network using optuna) with their respective hyperparameter search spaces and fixed parameters. After initializing and running the training pipeline with cross-validation and Bayesian hyperparameter optimization, the script logs the results, selects the best-performing model based on cross-validation scores, reloads the model from a joblib file, and performs predictions on the dataset."
+      },
+      "model_registry_example.py": {
+        "filename": "model_registry_example.py",
+        "filepath": "examples/model_registry_example.py",
+        "description": "Illustrates how to register and version models using the model registry component along with metadata tracking.",
+        "programming_language": "Python",
+        "summary": "A Python script written in Python leverages standard libraries (os, shutil) alongside numpy and multiple scikit-learn modules (ensemble, linear_model, datasets, metrics, model_selection) and a custom module from mlops.model_registry.model_registry to implement a full machine learning model registry workflow. It generates a synthetic classification dataset, splits the data, and defines the function train_and_register_model that trains a provided scikit-learn model, calculates evaluation metrics (accuracy, precision, recall, f1 score, and sample count), and registers the model with associated metadata and lineage information. The script sequentially registers a baseline logistic regression model and an improved random forest model, lists and compares registered model versions, identifies the best model based on F1 score, tags it for production, and updates its metadata. Additionally, it performs export and import operations for individual models and the complete registry, examines model lineage, demonstrates model loading and prediction, and finally cleans up temporary directories."
+      },
+      "deployment_example.py": {
+        "filename": "deployment_example.py",
+        "filepath": "examples/deployment_example.py",
+        "description": "Demonstrates the model deployment process, including various deployment patterns and A/B testing.",
+        "programming_language": "Python",
+        "summary": "Python code that demonstrates multiple model deployment strategies—canary, blue/green, shadow, and A/B testing—by leveraging a custom deployment library imported from mlops.model_deployment.deployment (including classes such as DeploymentManager, CanaryDeployment, BlueGreenDeployment, ShadowDeployment, and ABTestDeployment). It defines a MockModelRegistry class that uses scikit-learn to load the iris dataset, train two models (a RandomForestClassifier registered as \"iris_classifier_v1\" and a LogisticRegression registered as \"iris_classifier_v2\"), and provide test data for evaluation. The file implements strategy-specific demonstration functions that simulate deploying the new model version via staged traffic shifts, periodic evaluations (using helper functions like evaluate_model), and rollback or promotion decisions based on performance metrics. A main() function orchestrates the sequential execution of all deployment strategy demos while logging progress and outcomes for each simulated deployment scenario."
+      },
+      "monitoring_example.py": {
+        "filename": "monitoring_example.py",
+        "filepath": "examples/monitoring_example.py",
+        "description": "Provides an example of how to utilize the monitoring system to detect drift and performance issues in deployed models.",
+        "programming_language": "Python",
+        "summary": "Python script utilizing modules os, numpy, pandas, scikit-learn functions (make_classification, train_test_split, RandomForestClassifier, and performance metrics), and datetime, along with a custom ModelMonitoringSystem imported from the mlops.model_monitoring.monitoring package. It defines a MockModelRegistry class with methods to register models and retrieve models/metadata. The main function orchestrates a machine learning pipeline that synthetically generates a dataset, splits it, trains a RandomForestClassifier, and registers the model with metadata. Subsequently, it configures monitoring components for detecting data drift (via feature distribution shifts), concept drift (via label flipping), and performance degradation (tracking metrics such as accuracy, precision, recall, and f1_score), generates reports and visualizations, and schedules recurring monitoring tasks."
+      },
+      "feedback_example.py": {
+        "filename": "feedback_example.py",
+        "filepath": "examples/feedback_example.py",
+        "description": "Shows an example of the feedback loop mechanism that uses production performance data for ongoing model improvements.",
+        "programming_language": "Python",
+        "summary": "Python code implementing a machine learning model feedback loop using a custom subclass (CustomFeedbackLoop) derived from a base class imported from mlops.feedback_loop.feedback and integrating model monitoring via mlops.model_monitoring.monitoring. It defines methods to retrain and evaluate a RandomForestClassifier with fixed hyperparameters, deploy updated models, and generate predictions, while using evaluation metrics (accuracy, f1_score, precision, recall) from scikit-learn. The module includes a function to produce synthetic data with an adjustable concept drift factor to simulate evolving production conditions and a run_feedback_example function that orchestrates multiple feedback cycles, data collection, model retraining, performance analysis, and result visualization using matplotlib. The code relies on standard libraries (os, numpy, pandas, datetime, matplotlib) and scikit-learn components alongside custom mlops modules to manage feedback-triggered model improvements."
+      },
+      "distributed_training_example.py": {
+        "filename": "distributed_training_example.py",
+        "filepath": "examples/distributed_training_example.py",
+        "description": "Demonstrates how to perform distributed training using data parallelism and parameter server strategies for large-scale models.",
+        "programming_language": "Python",
+        "summary": "Python source code implementing distributed training examples using TensorFlow and PyTorch, with each example demonstrating either data-parallel or parameter-server training strategies. It imports standard modules (os, time, numpy, logging, typing) along with non-standard libraries (torch, tensorflow) and functions (DistributedTrainer, prepare_distributed_data, setup_tf_parameter_server, train_distributed_model) from an mlops.distributed_training.distributed_training package. The file defines constants for training parameters, a helper function for synthetic data generation, and multiple example functions that construct simple neural network models, configure distributed training environments, train the models, and evaluate outcomes while logging progress. A main block sequentially executes the examples and includes a function offering guidelines on choosing distributed strategies."
+      },
+      "dashboard_example.py": {
+        "filename": "dashboard_example.py",
+        "filepath": "examples/dashboard_example.py",
+        "description": "Provides an example of launching the dashboard to visualize model metrics, data distributions, and system health data.",
+        "programming_language": "Python",
+        "summary": "Python language script that parses command-line parameters (using argparse) including host, port, debug mode, and a data update interval, then launches an MLOps dashboard via the create_dashboard function imported from the non-standard module mlops.dashboard.dashboard. The dashboard is configured with the specified update interval and, optionally through commented sections, can integrate custom instances of a model registry (from mlops.model_registry.model_registry) and a monitoring system (from mlops.model_monitoring.monitoring). The main() function encapsulates argument parsing, dashboard creation, printed diagnostics, and the subsequent launch of the dashboard server via dashboard.run_server. Execution control is managed with the standard if __name__ == \"__main__\" conditional, ensuring the main() function runs when the script is executed."
+      },
+      "experiment_tracking_example.py": {
+        "filename": "experiment_tracking_example.py",
+        "filepath": "examples/experiment_tracking_example.py",
+        "description": "Illustrates how to use the experiment tracking system to compare different model versions and experiment configurations.",
+        "programming_language": "Python",
+        "summary": "Python script utilizing the custom ExperimentTracker class from the non-standard module mlops.experiment_tracking.experiment_tracking alongside standard libraries (os, pandas, numpy, matplotlib) to orchestrate machine learning experiments. It defines functions to execute classification and regression experiments by iterating over lists of configurations (random forest hyperparameters, dataset splits, training epochs) for the Iris and California Housing datasets, respectively, and tracking each run via tracker.run_experiment. Analysis functions further retrieve and compare experiment runs by visualizing metrics (accuracy, f1_score for classification; mse, r2 for regression), determining the best model using tracker.get_best_model, and loading models for further inspection. The main() function serves as the workflow controller, initiating experiments, analyzing results, and printing detailed experiment lists and configurations."
+      },
+      "doc_generator_example.py": {
+        "filename": "doc_generator_example.py",
+        "filepath": "examples/doc_generator_example.py",
+        "description": "Shows example usage of the automated documentation generator to create up-to-date technical and user documentation.",
+        "programming_language": "Python",
+        "summary": "Python script that automates generating project documentation by invoking a DocumentationGenerator class (imported from mlops.documentation_generator.doc_generator) with distinct configurations for technical, user, and customized outputs. It defines functions—generate_technical_docs, generate_user_docs, generate_customized_docs—to configure Sphinx with specific extensions (e.g., sphinx.ext.autodoc, sphinx.ext.napoleon, sphinx.ext.viewcode, and sphinx.ext.intersphinx) and themes, while create_custom_templates generates example custom layout and CSS files for Sphinx. The main function sets up source, output, and template directories, sequentially calls the documentation generation functions, displays generated paths and a sample GitHub Actions CI/CD workflow, and demonstrates automatic update detection."
+      },
+      "ci_cd_example.py": {
+        "filename": "ci_cd_example.py",
+        "filepath": "examples/ci_cd_example.py",
+        "description": "Demonstrates the CI/CD process by running tests, building the project, and deploying the platform using automated pipelines.",
+        "programming_language": "Python",
+        "summary": "Python script implementing a CI/CD demonstration pipeline that utilizes internal modules from mlops.cicd.ci_cd_pipeline, including CICDPipeline, PipelineStage, PipelineConfig, GitHubActionsIntegration, JenkinsIntegration, GitLabCIIntegration, create_ci_cd_config, and load_ci_cd_config. It uses standard libraries (os, sys, json, time, pathlib) and the installable module PyYAML to handle configuration files in YAML format. Core functions generate a sample pipeline configuration (create_example_config), execute sequential pipeline stages (run_example_pipeline) including setup, linting, testing, building, deploying, and produce a JSON report, as well as demonstrate CI platform integrations (demonstrate_ci_integrations) by generating and saving configuration files for GitHub Actions, Jenkins, and GitLab CI. The main function orchestrates the overall runtime, measures execution duration, and exits with a status code based on pipeline success."
+      },
+      "security_example.py": {
+        "filename": "security_example.py",
+        "filepath": "examples/security_example.py",
+        "description": "Provides an example of applying the security layer with role-based access controls and audit logging to secure platform operations.",
+        "programming_language": "Python",
+        "summary": "Python code implementing a security layer with role-based access control and audit logging, utilizing a non-standard module (mlops.security.security) that provides core classes and functions such as Role, SecurityManager, SecurityContext, requires_roles, AuditLogger, and custom exceptions (AuthenticationError, AuthorizationError). The file defines a main() function that demonstrates user registration with role assignment, resource registration with associated role permissions, and function-level access control via a role-checking decorator (requires_roles). It further illustrates authentication, direct resource access checking, role updates, exception handling for access violations, and the generation of both overall and filtered audit reports detailing successful and failed access attempts."
+      },
+      "scheduler_example.py": {
+        "filename": "scheduler_example.py",
+        "filepath": "examples/scheduler_example.py",
+        "description": "Demonstrates how to schedule periodic retraining and batch inference jobs using the scheduling system.",
+        "programming_language": "Python",
+        "summary": "Python script utilizing the non-standard module mlops.scheduling.scheduler to instantiate and manage a Scheduler for periodic job execution. The script defines a main() function which configures logging, initiates the Scheduler, and schedules three types of jobs: a daily retraining job (using cron triggers with model training configurations), a batch inference job (using interval triggers with input/output configurations), and a deployment monitoring job (using interval triggers with specified metrics and alert thresholds). It employs methods such as schedule_retraining, schedule_batch_inference, schedule_deployment_monitoring, list_jobs, get_job, modify_job, pause_job, resume_job, run_job_now, remove_job, and shutdown to manipulate scheduled tasks. The script maintains an infinite loop with time.sleep for continuous execution and gracefully handles KeyboardInterrupt and exceptions to clean up scheduled jobs before termination."
+      }
+    }
+  },
+  "metadata": {
+    "timestamp": "2025-03-01T14:10:53.817816",
+    "filename": "folder_structure.json",
+    "version": "1.0"
+  }
+}

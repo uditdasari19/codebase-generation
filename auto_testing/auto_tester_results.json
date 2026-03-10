@@ -1,0 +1,751 @@
+{
+  "success": true,
+  "test_uuid": "fe90bd30-bcb2-4a65-90b2-fdb088535697",
+  "target_file": "/mnt/c/codebase-generation/ast_hopping_impl/testing/test_codebase/dog.py",
+  "test_file": "/mnt/c/codebase-generation/auto-testing/test_dog_fe90bd30.py",
+  "test_filename": "test_dog_fe90bd30.py",
+  "file_analysis": {
+    "imports": [
+      "from animal import Mammal"
+    ],
+    "external_deps": [],
+    "classes": [
+      "Dog"
+    ],
+    "functions": [
+      "make_sound",
+      "fetch"
+    ],
+    "async_functions": [],
+    "context_managers": [],
+    "file_operations": [],
+    "network_calls": [],
+    "subprocess_calls": [],
+    "database_calls": [],
+    "specific_guidance": []
+  },
+  "attempts": {
+    "attempt_number": 2,
+    "test_code_generated": true,
+    "test_file_saved": true,
+    "tests_executed": true,
+    "test_output": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-8.3.4, pluggy-1.5.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /mnt/c/codebase-generation/auto-testing\nplugins: anyio-4.8.0, dash-2.18.2\ncollecting ... collected 24 items\n\ntest_dog_fe90bd30.py::TestDog::test_dog_class_exists_and_instantiable PASSED [  4%]\ntest_dog_fe90bd30.py::TestDog::test_make_sound_method PASSED             [  8%]\ntest_dog_fe90bd30.py::TestDog::test_make_sound_method_consistency PASSED [ 12%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_basic_functionality PASSED [ 16%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_items PASSED [ 20%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_names PASSED [ 25%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_parameter_types PASSED  [ 29%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_with_none_name PASSED   [ 33%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_with_empty_name PASSED  [ 37%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_string_formatting PASSED [ 41%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_special_characters PASSED [ 45%]\ntest_dog_fe90bd30.py::TestDog::test_all_required_methods_exist PASSED    [ 50%]\ntest_dog_fe90bd30.py::TestDog::test_multiple_dog_instances_independence PASSED [ 54%]\ntest_dog_fe90bd30.py::TestDog::test_dog_class_inheritance_structure PASSED [ 58%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_uses_name_attribute PASSED [ 62%]\ntest_dog_fe90bd30.py::TestDog::test_method_return_types PASSED           [ 66%]\ntest_dog_fe90bd30.py::TestDog::test_edge_cases_for_fetch PASSED          [ 70%]\ntest_dog_fe90bd30.py::TestDog::test_inheritance_from_mammal PASSED       [ 75%]\ntest_dog_fe90bd30.py::TestDog::test_dog_constructor_with_parameters PASSED [ 79%]\ntest_dog_fe90bd30.py::TestDog::test_class_attributes_and_methods PASSED  [ 83%]\ntest_dog_fe90bd30.py::TestDog::test_method_signatures PASSED             [ 87%]\ntest_dog_fe90bd30.py::TestDog::test_dog_instantiation_from_mock_mammal PASSED [ 91%]\ntest_dog_fe90bd30.py::TestDog::test_fetch_method_with_inheritance_name PASSED [ 95%]\ntest_dog_fe90bd30.py::TestDog::test_dog_class_type_checking PASSED       [100%]\n\n============================== 24 passed in 0.13s ==============================\n",
+    "failure_analysis": {},
+    "success": true,
+    "test_code_length": 13792,
+    "parsed_results": {
+      "total_tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "test_details": [
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_exists_and_instantiable",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_make_sound_method",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_make_sound_method_consistency",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_basic_functionality",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_items",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_names",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_parameter_types",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_none_name",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_empty_name",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_string_formatting",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_special_characters",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_all_required_methods_exist",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_multiple_dog_instances_independence",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_inheritance_structure",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_uses_name_attribute",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_method_return_types",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_edge_cases_for_fetch",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_inheritance_from_mammal",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_constructor_with_parameters",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_class_attributes_and_methods",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_method_signatures",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_instantiation_from_mock_mammal",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_inheritance_name",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_type_checking",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        }
+      ],
+      "failed_tests": [],
+      "passed_tests": [
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_exists_and_instantiable",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_make_sound_method",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_make_sound_method_consistency",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_basic_functionality",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_items",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_names",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_parameter_types",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_none_name",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_empty_name",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_string_formatting",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_special_characters",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_all_required_methods_exist",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_multiple_dog_instances_independence",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_inheritance_structure",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_uses_name_attribute",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_method_return_types",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_edge_cases_for_fetch",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_inheritance_from_mammal",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_constructor_with_parameters",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_class_attributes_and_methods",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_method_signatures",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_instantiation_from_mock_mammal",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_inheritance_name",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        },
+        {
+          "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_type_checking",
+          "status": "PASSED",
+          "reason": "",
+          "failure_details": "",
+          "test_code": ""
+        }
+      ],
+      "skipped_tests": [],
+      "error_tests": [],
+      "execution_time": 0.13,
+      "pytest_summary": ""
+    }
+  },
+  "final_test_results": {
+    "total_tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "test_details": [
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_exists_and_instantiable",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_make_sound_method",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_make_sound_method_consistency",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_basic_functionality",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_items",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_names",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_parameter_types",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_none_name",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_empty_name",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_string_formatting",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_special_characters",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_all_required_methods_exist",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_multiple_dog_instances_independence",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_inheritance_structure",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_uses_name_attribute",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_method_return_types",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_edge_cases_for_fetch",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_inheritance_from_mammal",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_constructor_with_parameters",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_class_attributes_and_methods",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_method_signatures",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_instantiation_from_mock_mammal",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_inheritance_name",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_type_checking",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      }
+    ],
+    "failed_tests": [],
+    "passed_tests": [
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_exists_and_instantiable",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_make_sound_method",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_make_sound_method_consistency",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_basic_functionality",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_items",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_different_names",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_parameter_types",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_none_name",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_empty_name",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_string_formatting",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_special_characters",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_all_required_methods_exist",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_multiple_dog_instances_independence",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_inheritance_structure",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_uses_name_attribute",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_method_return_types",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_edge_cases_for_fetch",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_inheritance_from_mammal",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_constructor_with_parameters",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_class_attributes_and_methods",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_method_signatures",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_instantiation_from_mock_mammal",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_fetch_method_with_inheritance_name",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      },
+      {
+        "name": "test_dog_fe90bd30.py::TestDog::test_dog_class_type_checking",
+        "status": "PASSED",
+        "reason": "",
+        "failure_details": "",
+        "test_code": ""
+      }
+    ],
+    "skipped_tests": [],
+    "error_tests": [],
+    "execution_time": 0.13,
+    "pytest_summary": ""
+  },
+  "summary": {
+    "total_attempts": 2,
+    "compilation_successful": true,
+    "tests_generated": true,
+    "external_dependencies_detected": [],
+    "code_bugs_detected": [],
+    "recommendations": [
+      "✅ 24 tests passed successfully"
+    ]
+  }
+}

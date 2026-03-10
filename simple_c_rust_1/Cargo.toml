@@ -1,0 +1,10 @@
+Below is an example of a basic Cargo.toml file containing only the essential package information:
+
+-------------------------------------------------
+[package]
+name = "my_project"
+version = "0.1.0"
+edition = "2021"
+-------------------------------------------------
+
+This file specifies the package name as "my_project", sets its version to "0.1.0", and uses Rust edition 2021. You can adjust these values as needed for your project.

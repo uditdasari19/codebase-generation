@@ -1,0 +1,188 @@
+{
+  "src/modules/game_utils.rs": {
+    "rust_file_path": "src/modules/game_utils.rs",
+    "dependencies": [],
+    "analysis": {
+      "external_imports": {
+        "none": "This module uses only Rust\u2019s standard library features; no external crates are required."
+      },
+      "env_keys": {},
+      "classes": {},
+      "overall_summary": "This Rust module provides game utility functions for a Tic Tac Toe game. In particular, it implements the win\u2010detection logic via a public function check_win that examines a 3x3 game board (represented as a two\u2010dimensional array) to determine if a given player has achieved a winning configuration. The logic of iterating over rows, columns, and the two diagonals has been translated from its C counterpart into idiomatic Rust with pattern matching and concise control flow.",
+      "custom_types": {},
+      "general_imports": {
+        "std": "Rust\u2019s standard library is used, which inherently provides the bool type and array features."
+      },
+      "config_code": {},
+      "testing": {},
+      "functions": {
+        "check_win": "pub fn check_win(board: &[[char; 3]; 3], player: char) -> bool \u2013 This function examines the board for any row, column, or diagonal uniformly occupied by the specified player, returning true if a win condition is met."
+      },
+      "variables": {},
+      "programming_language": "Rust"
+    },
+    "code_structure": "This module consists of a single public function: check_win. There are no structs or additional helper functions; the logic is implemented directly within the function. The module is placed under src/modules to align with idiomatic Rust project structure.",
+    "c_sources": [
+      "utils/game_utils.c",
+      "utils/game_utils.h",
+      "stdbool.h"
+    ],
+    "rust_metadata": {
+      "module": "game_utils",
+      "visibility": "pub",
+      "location": "src/modules",
+      "language": "Rust"
+    },
+    "raw_rust": "//! This module provides utility functions for game logic,\n//! specifically for determining win conditions in a Tic Tac Toe game.\n\n/// A precomputed static array of winning position tuples.\n/// Each sub-array contains three (row, column) indices that form a winning line.\nstatic WINNING_COMBINATIONS: [[(usize, usize); 3]; 8] = [\n    // Rows\n    [(0, 0), (0, 1), (0, 2)],\n    [(1, 0), (1, 1), (1, 2)],\n    [(2, 0), (2, 1), (2, 2)],\n    // Columns\n    [(0, 0), (1, 0), (2, 0)],\n    [(0, 1), (1, 1), (2, 1)],\n    [(0, 2), (1, 2), (2, 2)],\n    // Diagonals\n    [(0, 0), (1, 1), (2, 2)],\n    [(0, 2), (1, 1), (2, 0)],\n];\n\n/// Checks whether the given board contains a winning combination for the specified player.\n///\n/// # Arguments\n///\n/// * `board` - A reference to a 3x3 board represented as an array of arrays of characters.\n/// * `player` - The character representing the player to check for a win.\n///\n/// # Returns\n///\n/// * `true` if the player has a winning configuration, otherwise `false`.\n#[inline(always)]\npub fn check_win(board: &[[char; 3]; 3], player: char) -> bool {\n    for combo in WINNING_COMBINATIONS.iter() {\n        if combo.iter().all(|&(row, col)| board[row][col] == player) {\n            return true;\n        }\n    }\n    false\n}\n\n#[cfg(test)]\nmod tests {\n    use super::check_win;\n\n    #[test]\n    fn test_win_row() {\n        let board = [\n            ['X', 'X', 'X'],\n            ['O', ' ', 'O'],\n            [' ', ' ', ' '],\n        ];\n        assert!(check_win(&board, 'X'));\n        assert!(!check_win(&board, 'O'));\n    }\n\n    #[test]\n    fn test_win_column() {\n        let board = [\n            ['O', 'X', ' '],\n            ['O', 'X', ' '],\n            ['O', ' ', 'X'],\n        ];\n        assert!(check_win(&board, 'O'));\n        assert!(!check_win(&board, 'X'));\n    }\n\n    #[test]\n    fn test_win_diagonal() {\n        let board = [\n            ['X', 'O', ' '],\n            ['O', 'X', 'O'],\n            [' ', ' ', 'X'],\n        ];\n        assert!(check_win(&board, 'X'));\n        assert!(!check_win(&board, 'O'));\n    }\n\n    #[test]\n    fn test_win_antidiagonal() {\n        let board = [\n            [' ', 'O', 'X'],\n            ['O', 'X', ' '],\n            ['X', ' ', 'O'],\n        ];\n        assert!(check_win(&board, 'X'));\n        assert!(!check_win(&board, 'O'));\n    }\n\n    #[test]\n    fn test_no_win() {\n        let board = [\n            ['X', 'O', 'X'],\n            ['O', 'X', 'O'],\n            ['O', 'X', 'O'],\n        ];\n        // In this arbitrary board, no player wins despite many marks.\n        assert!(!check_win(&board, 'X'));\n        assert!(!check_win(&board, 'O'));\n    }\n}"
+  },
+  "src/modules/board_utils.rs": {
+    "rust_file_path": "src/modules/board_utils.rs",
+    "dependencies": [],
+    "analysis": {
+      "external_imports": {
+        "none": "This module relies solely on Rust\u2019s standard library for input/output and boolean logic."
+      },
+      "env_keys": {},
+      "classes": {},
+      "overall_summary": "This module implements board management utilities for a Tic Tac Toe game. The functions include board initialization, display, move validation, move execution, and board status checking (full board detection). The original procedural C functions are seamlessly mapped to idiomatic Rust functions which operate on a 3x3 array representing the game board.",
+      "custom_types": {},
+      "general_imports": {
+        "std::io": "Used for console output similar to C\u2019s stdio.h, though formatted with Rust macros."
+      },
+      "config_code": {},
+      "testing": {},
+      "functions": {
+        "initialize_board": "pub fn initialize_board(board: &mut [[char; 3]; 3]) \u2013 Initializes every cell on the board to a blank space.",
+        "display_board": "pub fn display_board(board: &[[char; 3]; 3]) \u2013 Prints the board in a formatted layout to the console.",
+        "is_valid_move": "pub fn is_valid_move(board: &[[char; 3]; 3], row: usize, col: usize) -> bool \u2013 Validates whether a move is within bounds and on an unoccupied cell.",
+        "make_move": "pub fn make_move(board: &mut [[char; 3]; 3], row: usize, col: usize, player: char) \u2013 Updates the board with the player\u2019s move.",
+        "is_board_full": "pub fn is_board_full(board: &[[char; 3]; 3]) -> bool \u2013 Checks if the board has any remaining empty spaces."
+      },
+      "variables": {},
+      "programming_language": "Rust"
+    },
+    "code_structure": "The module defines several public functions to manage the Tic Tac Toe board. Each function closely mirrors its C implementation but uses Rust\u2019s safety and expressive constructs. This file is organized under src/modules to encapsulate board-related logic.",
+    "c_sources": [
+      "utils/board_utils.c",
+      "utils/board_utils.h",
+      "stdio.h",
+      "stdbool.h"
+    ],
+    "rust_metadata": {
+      "module": "board_utils",
+      "visibility": "pub",
+      "location": "src/modules",
+      "language": "Rust"
+    },
+    "raw_rust": "/*!\nModule for board utilities for a Tic Tac Toe game.\nThis module provides a Board struct along with methods to initialize,\ndisplay, validate moves, make moves, and check if the board is full.\n*/\n\n/// Represents errors that can occur when operating on the board.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BoardError {\n    /// The specified position is out of bounds.\n    OutOfBounds,\n    /// The specified cell is already occupied.\n    CellOccupied,\n}\n\n/// A Tic Tac Toe board.\n#[derive(Clone, Debug)]\npub struct Board {\n    // Made the grid field public so that it can be accessed from main.rs.\n    pub grid: [[char; 3]; 3],\n}\n\nimpl Board {\n    /// Creates a new board with all cells initialized to a space character.\n    ///\n    /// # Examples\n    ///\n    ///     let board = Board::new();\n    ///\n    pub fn new() -> Self {\n        Self {\n            grid: [[' '; 3]; 3],\n        }\n    }\n\n    /// Resets the board by setting every cell to a space character.\n    ///\n    /// This is analogous to the C function `initialize_board`.\n    ///\n    /// # Examples\n    ///\n    ///     let mut board = Board::new();\n    ///     board.initialize();\n    ///\n    pub fn initialize(&mut self) {\n        // Direct assignment to reset all cells in the board.\n        self.grid = [[' '; 3]; 3];\n    }\n\n    /// Displays the board on the standard output.\n    ///\n    /// This function prints the current state of the board formatted like:\n    ///\n    ///      X |   | O\n    ///     -----------\n    ///        | X |  \n    ///     -----------\n    ///        |   | O\n    ///\n    /// This mirrors the behavior of the C function `display_board`.\n    pub fn display(&self) {\n        println!();\n        for (i, row) in self.grid.iter().enumerate() {\n            println!(\" {} | {} | {} \", row[0], row[1], row[2]);\n            if i < 2 {\n                println!(\"-----------\");\n            }\n        }\n        println!();\n    }\n\n    /// Checks if the move at the given row and column is valid.\n    ///\n    /// A move is valid if:\n    /// - The row and column indices are within the bounds of the board.\n    /// - The target cell is empty (i.e. contains a space character).\n    ///\n    /// This is equivalent to the C function `is_valid_move`.\n    ///\n    /// # Examples\n    ///\n    ///     let board = Board::new();\n    ///     assert!(board.is_valid_move(0, 0));\n    ///\n    pub fn is_valid_move(&self, row: usize, col: usize) -> bool {\n        if row >= self.grid.len() || col >= self.grid[0].len() {\n            return false;\n        }\n        self.grid[row][col] == ' '\n    }\n\n    /// Places the player's mark at the specified position on the board.\n    ///\n    /// If the move is invalid because it is out-of-bounds or the cell is already occupied,\n    /// an appropriate `BoardError` is returned.\n    ///\n    /// This method corresponds to the C function `make_move`.\n    ///\n    /// # Errors\n    ///\n    /// * `BoardError::OutOfBounds` - if the given row or column is outside the board boundaries.\n    /// * `BoardError::CellOccupied` - if the specified cell is not empty.\n    ///\n    /// # Examples\n    ///\n    ///     let mut board = Board::new();\n    ///     board.make_move(0, 0, 'X').expect(\"Move should be valid\");\n    ///\n    pub fn make_move(&mut self, row: usize, col: usize, player: char) -> Result<(), BoardError> {\n        if row >= self.grid.len() || col >= self.grid[0].len() {\n            return Err(BoardError::OutOfBounds);\n        }\n        if self.grid[row][col] != ' ' {\n            return Err(BoardError::CellOccupied);\n        }\n        self.grid[row][col] = player;\n        Ok(())\n    }\n\n    /// Checks if the board is full (i.e., all cells are occupied).\n    ///\n    /// This is analogous to the C function `is_board_full`.\n    ///\n    /// # Examples\n    ///\n    ///     let board = Board::new();\n    ///     assert!(!board.is_full());\n    ///\n    pub fn is_full(&self) -> bool {\n        self.grid.iter().all(|row| row.iter().all(|&cell| cell != ' '))\n    }\n}"
+  },
+  "src/main.rs": {
+    "rust_file_path": "src/main.rs",
+    "dependencies": [
+      "src/modules/game_utils.rs",
+      "src/modules/board_utils.rs"
+    ],
+    "analysis": {
+      "env_keys": {},
+      "classes": {},
+      "custom_types": {},
+      "testing": {},
+      "external_imports": {
+        "crate::modules::game_utils": "Imports the game utility functions (e.g. check_win).",
+        "crate::modules::board_utils": "Imports board management functions such as initialize_board, display_board, is_valid_move, make_move, and is_board_full."
+      },
+      "general_imports": {
+        "std::io": "Used for handling input/output operations analogous to stdio.h and stdlib.h in C."
+      },
+      "overall_summary": "This is the main entry point for the Tic Tac Toe game implemented in Rust. The main function initializes a 3x3 board, enters a game loop to process user inputs, alternates between players, and checks for win or draw conditions by invoking functions from the board_utils and game_utils modules. It mirrors the logic of the original C main function while utilizing Rust\u2019s safety features and idioms.",
+      "variables": {},
+      "functions": {
+        "main": "fn main() \u2013 The application\u2019s entry point that manages the game loop and overall game state."
+      },
+      "config_code": {},
+      "programming_language": "Rust"
+    },
+    "code_structure": "The file defines the main function which sets up the game board as a 3x3 array, employs a loop to handle user input and game logic, and makes use of the public functions from the board_utils and game_utils modules. The module hierarchy is maintained by declaring the modules in a separate directory (src/modules).",
+    "c_sources": [
+      "main.c",
+      "utils/game_utils.h",
+      "utils/board_utils.h",
+      "stdio.h",
+      "stdlib.h",
+      "stdbool.h"
+    ],
+    "rust_metadata": {
+      "executable": true,
+      "entry_point": "main",
+      "language": "Rust",
+      "module_dependencies": [
+        "board_utils",
+        "game_utils"
+      ]
+    },
+    "raw_rust": "// src/main.rs\n\n//! A Tic Tac Toe game in Rust.\n//!\n//! This is the main entry point which utilizes the game logic and board utilities\n//! provided in the modules:\n//!   - modules::game_utils for checking win conditions\n//!   - modules::board_utils for board initialization, display, move validation, etc.\n\nuse std::io::{self, Write};\n\nuse modules::board_utils::Board;\nuse modules::game_utils::check_win;\n\n/// Bring in the modules from the \"modules\" directory.\nmod modules {\n    pub mod board_utils;\n    pub mod game_utils;\n}\n\nfn main() {\n    // Create a new Tic Tac Toe board and initialize it.\n    let mut board = Board::new();\n    board.initialize(); // Sets all positions to ' ' (empty)\n\n    let mut current_player = 'X';\n\n    println!(\"Welcome to Tic Tac Toe!\");\n    println!(\"Player 1: X\");\n    println!(\"Player 2: O\");\n    println!();\n\n    // Allocate the input buffer once outside the loop.\n    let mut input = String::new();\n\n    loop {\n        board.display();\n\n        println!(\"Player {current_player}'s turn\");\n        print!(\"Enter row (1-3) and column (1-3): \");\n        io::stdout().flush().expect(\"Failed to flush stdout\");\n\n        // Clear the input buffer at the beginning of each loop iteration.\n        input.clear();\n        if let Err(err) = io::stdin().read_line(&mut input) {\n            eprintln!(\"Error reading input: {err}\");\n            continue;\n        }\n\n        let tokens: Vec<&str> = input.split_whitespace().collect();\n        if tokens.len() < 2 {\n            println!(\"Please enter both row and column numbers.\");\n            continue;\n        }\n\n        let row: usize = match tokens[0].parse() {\n            Ok(num) => num,\n            Err(_) => {\n                println!(\"Invalid input. Please enter valid numbers.\");\n                continue;\n            }\n        };\n\n        let col: usize = match tokens[1].parse() {\n            Ok(num) => num,\n            Err(_) => {\n                println!(\"Invalid input. Please enter valid numbers.\");\n                continue;\n            }\n        };\n\n        // Validate that the entered row and column are within the expected range.\n        if !(1..=3).contains(&row) || !(1..=3).contains(&col) {\n            println!(\"Row and column must be between 1 and 3.\");\n            continue;\n        }\n        // Adjust for 0-based indexing.\n        let row_index = row - 1;\n        let col_index = col - 1;\n\n        // Check if the move is valid.\n        if !board.is_valid_move(row_index, col_index) {\n            println!(\"Invalid move! Try again.\");\n            continue;\n        }\n\n        // Make the move. If an error occurs, show the error and continue.\n        if let Err(e) = board.make_move(row_index, col_index, current_player) {\n            println!(\"Error making move: {e:?}\");\n            continue;\n        }\n\n        // Check for a win.\n        // (Assumes that the Board struct exposes its internal grid for inspection.)\n        if check_win(&board.grid, current_player) {\n            board.display();\n            println!(\"Player {current_player} wins!\");\n            break;\n        }\n        // Check for a draw.\n        else if board.is_full() {\n            board.display();\n            println!(\"It's a draw!\");\n            break;\n        }\n\n        // Switch player for the next turn.\n        current_player = if current_player == 'X' { 'O' } else { 'X' };\n    }\n}"
+  },
+  "README.md": {
+    "rust_file_path": "README.md",
+    "dependencies": [],
+    "analysis": {
+      "testing": {},
+      "custom_types": {},
+      "functions": {},
+      "external_imports": {},
+      "overall_summary": "This documentation file describes the Rust implementation of a command\u2010line Tic Tac Toe game. Originally written in C, the project has been refactored to use Rust and Cargo as its build system. The README details compilation (using cargo build), execution (via cargo run), and project structure including module organization under src/modules.",
+      "variables": {},
+      "classes": {},
+      "env_keys": {},
+      "general_imports": {},
+      "config_code": {},
+      "programming_language": "Markdown"
+    },
+    "code_structure": "The README provides an overview of the project\u2019s layout, instructions for building and running the application, and details about the separation of game logic into different modules (main, game_utils, and board_utils). It has been updated to reflect Cargo\u2019s role in dependency management and build configuration.",
+    "c_sources": [],
+    "rust_metadata": {
+      "role": "Documentation",
+      "build_tool": "Cargo",
+      "project_type": "Binary"
+    }
+  },
+  "Cargo.toml": {
+    "rust_file_path": "Cargo.toml",
+    "dependencies": {},
+    "analysis": {
+      "classes": {},
+      "custom_types": {},
+      "functions": {},
+      "testing": {},
+      "overall_summary": "This Cargo manifest file defines the package configuration for the Tic Tac Toe game implemented in Rust. It replaces the original Makefile used in the C project. The file specifies metadata such as package name, version, authors, and the Rust edition. It orchestrates the build through Cargo, ensuring that the main entry point in src/main.rs and the module files under src/modules are compiled appropriately.",
+      "general_imports": {},
+      "external_imports": {},
+      "variables": {
+        "name": "tictactoe",
+        "version": "0.1.0",
+        "authors": "[\"Your Name <you@example.com>\"]",
+        "edition": "2021"
+      },
+      "env_keys": {},
+      "config_code": {
+        "package": {
+          "name": "tictactoe",
+          "version": "0.1.0",
+          "authors": "[\"Your Name <you@example.com>\"]",
+          "edition": "2021"
+        }
+      },
+      "programming_language": "TOML"
+    },
+    "code_structure": "The Cargo.toml file contains a [package] section with essential metadata for the project. It specifies that the project is a binary crate with its main entry point located in src/main.rs, while additional modules are organized under src/modules.",
+    "c_sources": [
+      "Makefile"
+    ],
+    "rust_metadata": {
+      "cargo_version": ">=1.0",
+      "build_tool": "cargo",
+      "edition": "2021"
+    },
+    "raw_rust": "[package]\nname = \"tictactoe\"\nversion = \"0.1.0\"\nauthors = [\"Your Name <you@example.com>\"]\nedition = \"2021\"\ndescription = \"A simple Tic Tac Toe game implemented in Rust.\"\nlicense = \"MIT\"\nrepository = \"https://github.com/YourUsername/tictactoe\"\n\n[dependencies]"
+  }
+}

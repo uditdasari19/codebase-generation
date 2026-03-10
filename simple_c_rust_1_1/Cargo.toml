@@ -1,0 +1,16 @@
+# Ensure that no stray hidden characters (like a BOM) precede this header.
+# Also, verify that your editor (e.g. Visual Studio Code) recognizes this file as TOML.
+# For VS Code, you can add the following to your settings.json:
+# {
+#   "files.associations": {
+#     "Cargo.toml": "toml"
+#   }
+# }
+
+[package]
+name = "my_project"
+version = "0.1.0"
+edition = "2021"
+
+[dev-dependencies]
+criterion = "0.4"

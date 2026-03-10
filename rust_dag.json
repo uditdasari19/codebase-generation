@@ -1,0 +1,184 @@
+{
+  "src/modules/game_utils.rs": {
+    "rust_file_path": "src/modules/game_utils.rs",
+    "dependencies": [],
+    "analysis": {
+      "external_imports": {
+        "none": "This module uses only Rust\u2019s standard library features; no external crates are required."
+      },
+      "env_keys": {},
+      "classes": {},
+      "overall_summary": "This Rust module provides game utility functions for a Tic Tac Toe game. In particular, it implements the win\u2010detection logic via a public function check_win that examines a 3x3 game board (represented as a two\u2010dimensional array) to determine if a given player has achieved a winning configuration. The logic of iterating over rows, columns, and the two diagonals has been translated from its C counterpart into idiomatic Rust with pattern matching and concise control flow.",
+      "custom_types": {},
+      "general_imports": {
+        "std": "Rust\u2019s standard library is used, which inherently provides the bool type and array features."
+      },
+      "config_code": {},
+      "testing": {},
+      "functions": {
+        "check_win": "pub fn check_win(board: &[[char; 3]; 3], player: char) -> bool \u2013 This function examines the board for any row, column, or diagonal uniformly occupied by the specified player, returning true if a win condition is met."
+      },
+      "variables": {},
+      "programming_language": "Rust"
+    },
+    "code_structure": "This module consists of a single public function: check_win. There are no structs or additional helper functions; the logic is implemented directly within the function. The module is placed under src/modules to align with idiomatic Rust project structure.",
+    "c_sources": [
+      "utils/game_utils.c",
+      "utils/game_utils.h",
+      "stdbool.h"
+    ],
+    "rust_metadata": {
+      "module": "game_utils",
+      "visibility": "pub",
+      "location": "src/modules",
+      "language": "Rust"
+    }
+  },
+  "src/modules/board_utils.rs": {
+    "rust_file_path": "src/modules/board_utils.rs",
+    "dependencies": [],
+    "analysis": {
+      "external_imports": {
+        "none": "This module relies solely on Rust\u2019s standard library for input/output and boolean logic."
+      },
+      "env_keys": {},
+      "classes": {},
+      "overall_summary": "This module implements board management utilities for a Tic Tac Toe game. The functions include board initialization, display, move validation, move execution, and board status checking (full board detection). The original procedural C functions are seamlessly mapped to idiomatic Rust functions which operate on a 3x3 array representing the game board.",
+      "custom_types": {},
+      "general_imports": {
+        "std::io": "Used for console output similar to C\u2019s stdio.h, though formatted with Rust macros."
+      },
+      "config_code": {},
+      "testing": {},
+      "functions": {
+        "initialize_board": "pub fn initialize_board(board: &mut [[char; 3]; 3]) \u2013 Initializes every cell on the board to a blank space.",
+        "display_board": "pub fn display_board(board: &[[char; 3]; 3]) \u2013 Prints the board in a formatted layout to the console.",
+        "is_valid_move": "pub fn is_valid_move(board: &[[char; 3]; 3], row: usize, col: usize) -> bool \u2013 Validates whether a move is within bounds and on an unoccupied cell.",
+        "make_move": "pub fn make_move(board: &mut [[char; 3]; 3], row: usize, col: usize, player: char) \u2013 Updates the board with the player\u2019s move.",
+        "is_board_full": "pub fn is_board_full(board: &[[char; 3]; 3]) -> bool \u2013 Checks if the board has any remaining empty spaces."
+      },
+      "variables": {},
+      "programming_language": "Rust"
+    },
+    "code_structure": "The module defines several public functions to manage the Tic Tac Toe board. Each function closely mirrors its C implementation but uses Rust\u2019s safety and expressive constructs. This file is organized under src/modules to encapsulate board-related logic.",
+    "c_sources": [
+      "utils/board_utils.c",
+      "utils/board_utils.h",
+      "stdio.h",
+      "stdbool.h"
+    ],
+    "rust_metadata": {
+      "module": "board_utils",
+      "visibility": "pub",
+      "location": "src/modules",
+      "language": "Rust"
+    }
+  },
+  "src/main.rs": {
+    "rust_file_path": "src/main.rs",
+    "dependencies": [
+      "src/modules/game_utils.rs",
+      "src/modules/board_utils.rs"
+    ],
+    "analysis": {
+      "env_keys": {},
+      "classes": {},
+      "custom_types": {},
+      "testing": {},
+      "external_imports": {
+        "crate::modules::game_utils": "Imports the game utility functions (e.g. check_win).",
+        "crate::modules::board_utils": "Imports board management functions such as initialize_board, display_board, is_valid_move, make_move, and is_board_full."
+      },
+      "general_imports": {
+        "std::io": "Used for handling input/output operations analogous to stdio.h and stdlib.h in C."
+      },
+      "overall_summary": "This is the main entry point for the Tic Tac Toe game implemented in Rust. The main function initializes a 3x3 board, enters a game loop to process user inputs, alternates between players, and checks for win or draw conditions by invoking functions from the board_utils and game_utils modules. It mirrors the logic of the original C main function while utilizing Rust\u2019s safety features and idioms.",
+      "variables": {},
+      "functions": {
+        "main": "fn main() \u2013 The application\u2019s entry point that manages the game loop and overall game state."
+      },
+      "config_code": {},
+      "programming_language": "Rust"
+    },
+    "code_structure": "The file defines the main function which sets up the game board as a 3x3 array, employs a loop to handle user input and game logic, and makes use of the public functions from the board_utils and game_utils modules. The module hierarchy is maintained by declaring the modules in a separate directory (src/modules).",
+    "c_sources": [
+      "main.c",
+      "utils/game_utils.h",
+      "utils/board_utils.h",
+      "stdio.h",
+      "stdlib.h",
+      "stdbool.h"
+    ],
+    "rust_metadata": {
+      "executable": true,
+      "entry_point": "main",
+      "language": "Rust",
+      "module_dependencies": [
+        "board_utils",
+        "game_utils"
+      ]
+    }
+  },
+  "README.md": {
+    "rust_file_path": "README.md",
+    "dependencies": [],
+    "analysis": {
+      "testing": {},
+      "custom_types": {},
+      "functions": {},
+      "external_imports": {},
+      "overall_summary": "This documentation file describes the Rust implementation of a command\u2010line Tic Tac Toe game. Originally written in C, the project has been refactored to use Rust and Cargo as its build system. The README details compilation (using cargo build), execution (via cargo run), and project structure including module organization under src/modules.",
+      "variables": {},
+      "classes": {},
+      "env_keys": {},
+      "general_imports": {},
+      "config_code": {},
+      "programming_language": "Markdown"
+    },
+    "code_structure": "The README provides an overview of the project\u2019s layout, instructions for building and running the application, and details about the separation of game logic into different modules (main, game_utils, and board_utils). It has been updated to reflect Cargo\u2019s role in dependency management and build configuration.",
+    "c_sources": [],
+    "rust_metadata": {
+      "role": "Documentation",
+      "build_tool": "Cargo",
+      "project_type": "Binary"
+    }
+  },
+  "Cargo.toml": {
+    "rust_file_path": "Cargo.toml",
+    "dependencies": {},
+    "analysis": {
+      "classes": {},
+      "custom_types": {},
+      "functions": {},
+      "testing": {},
+      "overall_summary": "This Cargo manifest file defines the package configuration for the Tic Tac Toe game implemented in Rust. It replaces the original Makefile used in the C project. The file specifies metadata such as package name, version, authors, and the Rust edition. It orchestrates the build through Cargo, ensuring that the main entry point in src/main.rs and the module files under src/modules are compiled appropriately.",
+      "general_imports": {},
+      "external_imports": {},
+      "variables": {
+        "name": "tictactoe",
+        "version": "0.1.0",
+        "authors": "[\"Your Name <you@example.com>\"]",
+        "edition": "2021"
+      },
+      "env_keys": {},
+      "config_code": {
+        "package": {
+          "name": "tictactoe",
+          "version": "0.1.0",
+          "authors": "[\"Your Name <you@example.com>\"]",
+          "edition": "2021"
+        }
+      },
+      "programming_language": "TOML"
+    },
+    "code_structure": "The Cargo.toml file contains a [package] section with essential metadata for the project. It specifies that the project is a binary crate with its main entry point located in src/main.rs, while additional modules are organized under src/modules.",
+    "c_sources": [
+      "Makefile"
+    ],
+    "rust_metadata": {
+      "cargo_version": ">=1.0",
+      "build_tool": "cargo",
+      "edition": "2021"
+    }
+  }
+}

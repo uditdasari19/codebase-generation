@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "module:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:0-283",
+    "type": "module",
+    "name": "def main():",
+    "signature": null,
+    "docstring": null,
+    "parent_id": null,
+    "byte_span": {
+      "start": 0,
+      "end": 283
+    },
+    "identifier_prefix": [
+      "def",
+      "main",
+      "greetings",
+      "for",
+      "greeting"
+    ],
+    "token_fingerprint": "5831378e99dd27340007820444bc4605",
+    "children": [
+      {
+        "id": "function_definition:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:0-282",
+        "type": "function_definition",
+        "name": "def main():",
+        "signature": "def main():",
+        "docstring": null,
+        "parent_id": "module:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:0-283",
+        "byte_span": {
+          "start": 0,
+          "end": 282
+        },
+        "identifier_prefix": [
+          "def",
+          "main",
+          "greetings",
+          "for",
+          "greeting"
+        ],
+        "token_fingerprint": "5831378e99dd27340007820444bc4605",
+        "children": [
+          {
+            "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:4-8",
+            "type": "identifier",
+            "name": "main",
+            "signature": null,
+            "docstring": null,
+            "parent_id": "function_definition:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:0-282",
+            "byte_span": {
+              "start": 4,
+              "end": 8
+            },
+            "identifier_prefix": [
+              "main"
+            ],
+            "token_fingerprint": "00000000000000000000000000000000"
+          },
+          {
+            "id": "parameters:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:8-10",
+            "type": "parameters",
+            "name": "()",
+            "signature": null,
+            "docstring": null,
+            "parent_id": "function_definition:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:0-282",
+            "byte_span": {
+              "start": 8,
+              "end": 10
+            },
+            "identifier_prefix": [],
+            "token_fingerprint": "00000000000000000000000000000000"
+          },
+          {
+            "id": "comment:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:16-35",
+            "type": "comment",
+            "name": "# List of greetings",
+            "signature": null,
+            "docstring": null,
+            "parent_id": "function_definition:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:0-282",
+            "byte_span": {
+              "start": 16,
+              "end": 35
+            },
+            "identifier_prefix": [],
+            "token_fingerprint": "00000000000000000000000000000000"
+          },
+          {
+            "id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-282",
+            "type": "block",
+            "name": "greetings = [\"Hello\", \"Hi\", \"H...",
+            "signature": null,
+            "docstring": null,
+            "parent_id": "function_definition:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:0-282",
+            "byte_span": {
+              "start": 40,
+              "end": 282
+            },
+            "identifier_prefix": [
+              "greetings",
+              "for",
+              "greeting",
+              "in",
+              "greetings"
+            ],
+            "token_fingerprint": "790295c401c9548558792c72b9ef0d4d",
+            "children": [
+              {
+                "id": "expression_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-87",
+                "type": "expression_statement",
+                "name": "greetings = [\"Hello\", \"Hi\", \"H...",
+                "signature": null,
+                "docstring": null,
+                "parent_id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-282",
+                "byte_span": {
+                  "start": 40,
+                  "end": 87
+                },
+                "identifier_prefix": [
+                  "greetings"
+                ],
+                "token_fingerprint": "00000000000000000000000000000000",
+                "children": [
+                  {
+                    "id": "assignment:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-87",
+                    "type": "assignment",
+                    "name": "greetings = [\"Hello\", \"Hi\", \"H...",
+                    "signature": null,
+                    "docstring": null,
+                    "parent_id": "expression_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-87",
+                    "byte_span": {
+                      "start": 40,
+                      "end": 87
+                    },
+                    "identifier_prefix": [
+                      "greetings"
+                    ],
+                    "token_fingerprint": "00000000000000000000000000000000",
+                    "children": [
+                      {
+                        "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-49",
+                        "type": "identifier",
+                        "name": "greetings",
+                        "signature": null,
+                        "docstring": null,
+                        "parent_id": "assignment:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-87",
+                        "byte_span": {
+                          "start": 40,
+                          "end": 49
+                        },
+                        "identifier_prefix": [
+                          "greetings"
+                        ],
+                        "token_fingerprint": "00000000000000000000000000000000"
+                      },
+                      {
+                        "id": "list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:52-87",
+                        "type": "list",
+                        "name": "[\"Hello\", \"Hi\", \"Hey\", \"Greeti...",
+                        "signature": null,
+                        "docstring": null,
+                        "parent_id": "assignment:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-87",
+                        "byte_span": {
+                          "start": 52,
+                          "end": 87
+                        },
+                        "identifier_prefix": [],
+                        "token_fingerprint": "00000000000000000000000000000000",
+                        "children": [
+                          {
+                            "id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:53-60",
+                            "type": "string",
+                            "name": "\"Hello\"",
+                            "signature": null,
+                            "docstring": null,
+                            "parent_id": "list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:52-87",
+                            "byte_span": {
+                              "start": 53,
+                              "end": 60
+                            },
+                            "identifier_prefix": [],
+                            "token_fingerprint": "00000000000000000000000000000000",
+                            "children": [
+                              {
+                                "id": "string_start:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:53-54",
+                                "type": "string_start",
+                                "name": "\"",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:53-60",
+                                "byte_span": {
+                                  "start": 53,
+                                  "end": 54
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              },
+                              {
+                                "id": "string_content:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:54-59",
+                                "type": "string_content",
+                                "name": "Hello",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:53-60",
+                                "byte_span": {
+                                  "start": 54,
+                                  "end": 59
+                                },
+                                "identifier_prefix": [
+                                  "Hello"
+                                ],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              },
+                              {
+                                "id": "string_end:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:59-60",
+                                "type": "string_end",
+                                "name": "\"",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:53-60",
+                                "byte_span": {
+                                  "start": 59,
+                                  "end": 60
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:62-66",
+                            "type": "string",
+                            "name": "\"Hi\"",
+                            "signature": null,
+                            "docstring": null,
+                            "parent_id": "list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:52-87",
+                            "byte_span": {
+                              "start": 62,
+                              "end": 66
+                            },
+                            "identifier_prefix": [],
+                            "token_fingerprint": "00000000000000000000000000000000",
+                            "children": [
+                              {
+                                "id": "string_start:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:62-63",
+                                "type": "string_start",
+                                "name": "\"",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:62-66",
+                                "byte_span": {
+                                  "start": 62,
+                                  "end": 63
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              },
+                              {
+                                "id": "string_content:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:63-65",
+                                "type": "string_content",
+                                "name": "Hi",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:62-66",
+                                "byte_span": {
+                                  "start": 63,
+                                  "end": 65
+                                },
+                                "identifier_prefix": [
+                                  "Hi"
+                                ],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              },
+                              {
+                                "id": "string_end:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:65-66",
+                                "type": "string_end",
+                                "name": "\"",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:62-66",
+                                "byte_span": {
+                                  "start": 65,
+                                  "end": 66
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:68-73",
+                            "type": "string",
+                            "name": "\"Hey\"",
+                            "signature": null,
+                            "docstring": null,
+                            "parent_id": "list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:52-87",
+                            "byte_span": {
+                              "start": 68,
+                              "end": 73
+                            },
+                            "identifier_prefix": [],
+                            "token_fingerprint": "00000000000000000000000000000000",
+                            "children": [
+                              {
+                                "id": "string_start:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:68-69",
+                                "type": "string_start",
+                                "name": "\"",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:68-73",
+                                "byte_span": {
+                                  "start": 68,
+                                  "end": 69
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              },
+                              {
+                                "id": "string_content:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:69-72",
+                                "type": "string_content",
+                                "name": "Hey",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:68-73",
+                                "byte_span": {
+                                  "start": 69,
+                                  "end": 72
+                                },
+                                "identifier_prefix": [
+                                  "Hey"
+                                ],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              },
+                              {
+                                "id": "string_end:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:72-73",
+                                "type": "string_end",
+                                "name": "\"",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:68-73",
+                                "byte_span": {
+                                  "start": 72,
+                                  "end": 73
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:75-86",
+                            "type": "string",
+                            "name": "\"Greetings\"",
+                            "signature": null,
+                            "docstring": null,
+                            "parent_id": "list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:52-87",
+                            "byte_span": {
+                              "start": 75,
+                              "end": 86
+                            },
+                            "identifier_prefix": [],
+                            "token_fingerprint": "00000000000000000000000000000000",
+                            "children": [
+                              {
+                                "id": "string_start:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:75-76",
+                                "type": "string_start",
+                                "name": "\"",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:75-86",
+                                "byte_span": {
+                                  "start": 75,
+                                  "end": 76
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              },
+                              {
+                                "id": "string_content:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:76-85",
+                                "type": "string_content",
+                                "name": "Greetings",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:75-86",
+                                "byte_span": {
+                                  "start": 76,
+                                  "end": 85
+                                },
+                                "identifier_prefix": [
+                                  "Greetings"
+                                ],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              },
+                              {
+                                "id": "string_end:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:85-86",
+                                "type": "string_end",
+                                "name": "\"",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:75-86",
+                                "byte_span": {
+                                  "start": 85,
+                                  "end": 86
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comment:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:97-125",
+                "type": "comment",
+                "name": "# Loop through each greeting",
+                "signature": null,
+                "docstring": null,
+                "parent_id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-282",
+                "byte_span": {
+                  "start": 97,
+                  "end": 125
+                },
+                "identifier_prefix": [],
+                "token_fingerprint": "00000000000000000000000000000000"
+              },
+              {
+                "id": "for_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:130-282",
+                "type": "for_statement",
+                "name": "for greeting in greetings:",
+                "signature": null,
+                "docstring": null,
+                "parent_id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:40-282",
+                "byte_span": {
+                  "start": 130,
+                  "end": 282
+                },
+                "identifier_prefix": [
+                  "for",
+                  "greeting",
+                  "in",
+                  "greetings",
+                  "if"
+                ],
+                "token_fingerprint": "cc887e84e2d0f0c297b5a8f526e685c7",
+                "children": [
+                  {
+                    "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:134-142",
+                    "type": "identifier",
+                    "name": "greeting",
+                    "signature": null,
+                    "docstring": null,
+                    "parent_id": "for_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:130-282",
+                    "byte_span": {
+                      "start": 134,
+                      "end": 142
+                    },
+                    "identifier_prefix": [
+                      "greeting"
+                    ],
+                    "token_fingerprint": "00000000000000000000000000000000"
+                  },
+                  {
+                    "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:146-155",
+                    "type": "identifier",
+                    "name": "greetings",
+                    "signature": null,
+                    "docstring": null,
+                    "parent_id": "for_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:130-282",
+                    "byte_span": {
+                      "start": 146,
+                      "end": 155
+                    },
+                    "identifier_prefix": [
+                      "greetings"
+                    ],
+                    "token_fingerprint": "00000000000000000000000000000000"
+                  },
+                  {
+                    "id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:165-282",
+                    "type": "block",
+                    "name": "if len(greeting) > 3:",
+                    "signature": null,
+                    "docstring": null,
+                    "parent_id": "for_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:130-282",
+                    "byte_span": {
+                      "start": 165,
+                      "end": 282
+                    },
+                    "identifier_prefix": [
+                      "if",
+                      "len",
+                      "greeting",
+                      "print",
+                      "f"
+                    ],
+                    "token_fingerprint": "236741c10b7e7914bad65d017e0111ee",
+                    "children": [
+                      {
+                        "id": "if_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:165-282",
+                        "type": "if_statement",
+                        "name": "if len(greeting) > 3:",
+                        "signature": null,
+                        "docstring": null,
+                        "parent_id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:165-282",
+                        "byte_span": {
+                          "start": 165,
+                          "end": 282
+                        },
+                        "identifier_prefix": [
+                          "if",
+                          "len",
+                          "greeting",
+                          "print",
+                          "f"
+                        ],
+                        "token_fingerprint": "236741c10b7e7914bad65d017e0111ee",
+                        "children": [
+                          {
+                            "id": "comparison_operator:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:168-185",
+                            "type": "comparison_operator",
+                            "name": "len(greeting) > 3",
+                            "signature": null,
+                            "docstring": null,
+                            "parent_id": "if_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:165-282",
+                            "byte_span": {
+                              "start": 168,
+                              "end": 185
+                            },
+                            "identifier_prefix": [
+                              "len",
+                              "greeting"
+                            ],
+                            "token_fingerprint": "00000000000000000000000000000000",
+                            "children": [
+                              {
+                                "id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:168-181",
+                                "type": "call",
+                                "name": "len(greeting)",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "comparison_operator:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:168-185",
+                                "byte_span": {
+                                  "start": 168,
+                                  "end": 181
+                                },
+                                "identifier_prefix": [
+                                  "len",
+                                  "greeting"
+                                ],
+                                "token_fingerprint": "00000000000000000000000000000000",
+                                "children": [
+                                  {
+                                    "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:168-171",
+                                    "type": "identifier",
+                                    "name": "len",
+                                    "signature": null,
+                                    "docstring": null,
+                                    "parent_id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:168-181",
+                                    "byte_span": {
+                                      "start": 168,
+                                      "end": 171
+                                    },
+                                    "identifier_prefix": [
+                                      "len"
+                                    ],
+                                    "token_fingerprint": "00000000000000000000000000000000"
+                                  },
+                                  {
+                                    "id": "argument_list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:171-181",
+                                    "type": "argument_list",
+                                    "name": "(greeting)",
+                                    "signature": null,
+                                    "docstring": null,
+                                    "parent_id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:168-181",
+                                    "byte_span": {
+                                      "start": 171,
+                                      "end": 181
+                                    },
+                                    "identifier_prefix": [
+                                      "greeting"
+                                    ],
+                                    "token_fingerprint": "00000000000000000000000000000000",
+                                    "children": [
+                                      {
+                                        "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:172-180",
+                                        "type": "identifier",
+                                        "name": "greeting",
+                                        "signature": null,
+                                        "docstring": null,
+                                        "parent_id": "argument_list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:171-181",
+                                        "byte_span": {
+                                          "start": 172,
+                                          "end": 180
+                                        },
+                                        "identifier_prefix": [
+                                          "greeting"
+                                        ],
+                                        "token_fingerprint": "00000000000000000000000000000000"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "integer:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:184-185",
+                                "type": "integer",
+                                "name": "3",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "comparison_operator:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:168-185",
+                                "byte_span": {
+                                  "start": 184,
+                                  "end": 185
+                                },
+                                "identifier_prefix": [],
+                                "token_fingerprint": "00000000000000000000000000000000"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:199-227",
+                            "type": "block",
+                            "name": "print(f\"{greeting}, World!\")",
+                            "signature": null,
+                            "docstring": null,
+                            "parent_id": "if_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:165-282",
+                            "byte_span": {
+                              "start": 199,
+                              "end": 227
+                            },
+                            "identifier_prefix": [
+                              "print",
+                              "f"
+                            ],
+                            "token_fingerprint": "00000000000000000000000000000000",
+                            "children": [
+                              {
+                                "id": "expression_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:199-227",
+                                "type": "expression_statement",
+                                "name": "print(f\"{greeting}, World!\")",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:199-227",
+                                "byte_span": {
+                                  "start": 199,
+                                  "end": 227
+                                },
+                                "identifier_prefix": [
+                                  "print",
+                                  "f"
+                                ],
+                                "token_fingerprint": "00000000000000000000000000000000",
+                                "children": [
+                                  {
+                                    "id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:199-227",
+                                    "type": "call",
+                                    "name": "print(f\"{greeting}, World!\")",
+                                    "signature": null,
+                                    "docstring": null,
+                                    "parent_id": "expression_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:199-227",
+                                    "byte_span": {
+                                      "start": 199,
+                                      "end": 227
+                                    },
+                                    "identifier_prefix": [
+                                      "print",
+                                      "f"
+                                    ],
+                                    "token_fingerprint": "00000000000000000000000000000000",
+                                    "children": [
+                                      {
+                                        "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:199-204",
+                                        "type": "identifier",
+                                        "name": "print",
+                                        "signature": null,
+                                        "docstring": null,
+                                        "parent_id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:199-227",
+                                        "byte_span": {
+                                          "start": 199,
+                                          "end": 204
+                                        },
+                                        "identifier_prefix": [
+                                          "print"
+                                        ],
+                                        "token_fingerprint": "00000000000000000000000000000000"
+                                      },
+                                      {
+                                        "id": "argument_list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:204-227",
+                                        "type": "argument_list",
+                                        "name": "(f\"{greeting}, World!\")",
+                                        "signature": null,
+                                        "docstring": null,
+                                        "parent_id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:199-227",
+                                        "byte_span": {
+                                          "start": 204,
+                                          "end": 227
+                                        },
+                                        "identifier_prefix": [
+                                          "f"
+                                        ],
+                                        "token_fingerprint": "00000000000000000000000000000000",
+                                        "children": [
+                                          {
+                                            "id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:205-226",
+                                            "type": "string",
+                                            "name": "f\"{greeting}, World!\"",
+                                            "signature": null,
+                                            "docstring": null,
+                                            "parent_id": "argument_list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:204-227",
+                                            "byte_span": {
+                                              "start": 205,
+                                              "end": 226
+                                            },
+                                            "identifier_prefix": [
+                                              "f"
+                                            ],
+                                            "token_fingerprint": "00000000000000000000000000000000",
+                                            "children": [
+                                              {
+                                                "id": "string_start:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:205-207",
+                                                "type": "string_start",
+                                                "name": "f\"",
+                                                "signature": null,
+                                                "docstring": null,
+                                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:205-226",
+                                                "byte_span": {
+                                                  "start": 205,
+                                                  "end": 207
+                                                },
+                                                "identifier_prefix": [
+                                                  "f"
+                                                ],
+                                                "token_fingerprint": "00000000000000000000000000000000"
+                                              },
+                                              {
+                                                "id": "interpolation:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:207-217",
+                                                "type": "interpolation",
+                                                "name": "{greeting}",
+                                                "signature": null,
+                                                "docstring": null,
+                                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:205-226",
+                                                "byte_span": {
+                                                  "start": 207,
+                                                  "end": 217
+                                                },
+                                                "identifier_prefix": [
+                                                  "greeting"
+                                                ],
+                                                "token_fingerprint": "00000000000000000000000000000000",
+                                                "children": [
+                                                  {
+                                                    "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:208-216",
+                                                    "type": "identifier",
+                                                    "name": "greeting",
+                                                    "signature": null,
+                                                    "docstring": null,
+                                                    "parent_id": "interpolation:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:207-217",
+                                                    "byte_span": {
+                                                      "start": 208,
+                                                      "end": 216
+                                                    },
+                                                    "identifier_prefix": [
+                                                      "greeting"
+                                                    ],
+                                                    "token_fingerprint": "00000000000000000000000000000000"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "id": "string_content:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:217-225",
+                                                "type": "string_content",
+                                                "name": ", World!",
+                                                "signature": null,
+                                                "docstring": null,
+                                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:205-226",
+                                                "byte_span": {
+                                                  "start": 217,
+                                                  "end": 225
+                                                },
+                                                "identifier_prefix": [
+                                                  "World"
+                                                ],
+                                                "token_fingerprint": "00000000000000000000000000000000"
+                                              },
+                                              {
+                                                "id": "string_end:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:225-226",
+                                                "type": "string_end",
+                                                "name": "\"",
+                                                "signature": null,
+                                                "docstring": null,
+                                                "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:205-226",
+                                                "byte_span": {
+                                                  "start": 225,
+                                                  "end": 226
+                                                },
+                                                "identifier_prefix": [],
+                                                "token_fingerprint": "00000000000000000000000000000000"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "else_clause:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:236-282",
+                            "type": "else_clause",
+                            "name": "else:",
+                            "signature": null,
+                            "docstring": null,
+                            "parent_id": "if_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:165-282",
+                            "byte_span": {
+                              "start": 236,
+                              "end": 282
+                            },
+                            "identifier_prefix": [
+                              "else",
+                              "print",
+                              "f"
+                            ],
+                            "token_fingerprint": "00000000000000000000000000000000",
+                            "children": [
+                              {
+                                "id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:254-282",
+                                "type": "block",
+                                "name": "print(f\"{greeting}, Earth!\")",
+                                "signature": null,
+                                "docstring": null,
+                                "parent_id": "else_clause:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:236-282",
+                                "byte_span": {
+                                  "start": 254,
+                                  "end": 282
+                                },
+                                "identifier_prefix": [
+                                  "print",
+                                  "f"
+                                ],
+                                "token_fingerprint": "00000000000000000000000000000000",
+                                "children": [
+                                  {
+                                    "id": "expression_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:254-282",
+                                    "type": "expression_statement",
+                                    "name": "print(f\"{greeting}, Earth!\")",
+                                    "signature": null,
+                                    "docstring": null,
+                                    "parent_id": "block:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:254-282",
+                                    "byte_span": {
+                                      "start": 254,
+                                      "end": 282
+                                    },
+                                    "identifier_prefix": [
+                                      "print",
+                                      "f"
+                                    ],
+                                    "token_fingerprint": "00000000000000000000000000000000",
+                                    "children": [
+                                      {
+                                        "id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:254-282",
+                                        "type": "call",
+                                        "name": "print(f\"{greeting}, Earth!\")",
+                                        "signature": null,
+                                        "docstring": null,
+                                        "parent_id": "expression_statement:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:254-282",
+                                        "byte_span": {
+                                          "start": 254,
+                                          "end": 282
+                                        },
+                                        "identifier_prefix": [
+                                          "print",
+                                          "f"
+                                        ],
+                                        "token_fingerprint": "00000000000000000000000000000000",
+                                        "children": [
+                                          {
+                                            "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:254-259",
+                                            "type": "identifier",
+                                            "name": "print",
+                                            "signature": null,
+                                            "docstring": null,
+                                            "parent_id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:254-282",
+                                            "byte_span": {
+                                              "start": 254,
+                                              "end": 259
+                                            },
+                                            "identifier_prefix": [
+                                              "print"
+                                            ],
+                                            "token_fingerprint": "00000000000000000000000000000000"
+                                          },
+                                          {
+                                            "id": "argument_list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:259-282",
+                                            "type": "argument_list",
+                                            "name": "(f\"{greeting}, Earth!\")",
+                                            "signature": null,
+                                            "docstring": null,
+                                            "parent_id": "call:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:254-282",
+                                            "byte_span": {
+                                              "start": 259,
+                                              "end": 282
+                                            },
+                                            "identifier_prefix": [
+                                              "f"
+                                            ],
+                                            "token_fingerprint": "00000000000000000000000000000000",
+                                            "children": [
+                                              {
+                                                "id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:260-281",
+                                                "type": "string",
+                                                "name": "f\"{greeting}, Earth!\"",
+                                                "signature": null,
+                                                "docstring": null,
+                                                "parent_id": "argument_list:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:259-282",
+                                                "byte_span": {
+                                                  "start": 260,
+                                                  "end": 281
+                                                },
+                                                "identifier_prefix": [
+                                                  "f"
+                                                ],
+                                                "token_fingerprint": "00000000000000000000000000000000",
+                                                "children": [
+                                                  {
+                                                    "id": "string_start:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:260-262",
+                                                    "type": "string_start",
+                                                    "name": "f\"",
+                                                    "signature": null,
+                                                    "docstring": null,
+                                                    "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:260-281",
+                                                    "byte_span": {
+                                                      "start": 260,
+                                                      "end": 262
+                                                    },
+                                                    "identifier_prefix": [
+                                                      "f"
+                                                    ],
+                                                    "token_fingerprint": "00000000000000000000000000000000"
+                                                  },
+                                                  {
+                                                    "id": "interpolation:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:262-272",
+                                                    "type": "interpolation",
+                                                    "name": "{greeting}",
+                                                    "signature": null,
+                                                    "docstring": null,
+                                                    "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:260-281",
+                                                    "byte_span": {
+                                                      "start": 262,
+                                                      "end": 272
+                                                    },
+                                                    "identifier_prefix": [
+                                                      "greeting"
+                                                    ],
+                                                    "token_fingerprint": "00000000000000000000000000000000",
+                                                    "children": [
+                                                      {
+                                                        "id": "identifier:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:263-271",
+                                                        "type": "identifier",
+                                                        "name": "greeting",
+                                                        "signature": null,
+                                                        "docstring": null,
+                                                        "parent_id": "interpolation:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:262-272",
+                                                        "byte_span": {
+                                                          "start": 263,
+                                                          "end": 271
+                                                        },
+                                                        "identifier_prefix": [
+                                                          "greeting"
+                                                        ],
+                                                        "token_fingerprint": "00000000000000000000000000000000"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "string_content:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:272-280",
+                                                    "type": "string_content",
+                                                    "name": ", Earth!",
+                                                    "signature": null,
+                                                    "docstring": null,
+                                                    "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:260-281",
+                                                    "byte_span": {
+                                                      "start": 272,
+                                                      "end": 280
+                                                    },
+                                                    "identifier_prefix": [
+                                                      "Earth"
+                                                    ],
+                                                    "token_fingerprint": "00000000000000000000000000000000"
+                                                  },
+                                                  {
+                                                    "id": "string_end:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:280-281",
+                                                    "type": "string_end",
+                                                    "name": "\"",
+                                                    "signature": null,
+                                                    "docstring": null,
+                                                    "parent_id": "string:/Users/uditdasari/projects/codebase-generation/ast_hopping_impl/parser_utils/test_data/hello_world.py:260-281",
+                                                    "byte_span": {
+                                                      "start": 280,
+                                                      "end": 281
+                                                    },
+                                                    "identifier_prefix": [],
+                                                    "token_fingerprint": "00000000000000000000000000000000"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MODEL PLACEHOLDER Desktop</title>
+  <link rel="stylesheet" href="node_modules/xterm/css/xterm.css" />
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>MODEL PLACEHOLDER</h1>
+      <div class="header-controls">
+        <button class="header-button" id="clear-button">Clear Terminal</button>
+        <button class="header-button" id="help-button">Help</button>
+      </div>
+    </div>
+    <div id="terminal"></div>
+    <div class="input-area">
+      <textarea id="user-input" placeholder="Type your command here..." 
+                rows="3" spellcheck="false"></textarea>
+      <button id="send-button">Send</button>
+    </div>
+    <div class="status-bar">
+      <div class="status-indicator">
+        <div class="status-dot"></div>
+        <span>Connected</span>
+      </div>
+      <div class="version">v1.0.0</div>
+    </div>
+  </div>
+
+  <script src="node_modules/xterm/lib/xterm.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html> 

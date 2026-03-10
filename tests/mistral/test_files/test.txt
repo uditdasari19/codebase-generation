@@ -1,0 +1,150 @@
+We have seen that the IP protocol is designed to provide interoperability of packet
+switching across a large variety of physical network types. Doing so requires,
+among other things, converting between the addresses used by the network-layer
+software and those interpreted by the underlying network hardware. Generally,
+network interface hardware has one primary hardware address (e.g., a 48-bit value
+for an Ethernet or 802.11 wireless interface). Frames exchanged by the hardware
+must be addressed to the correct interface using the correct hardware addresses;
+otherwise, no data can be transferred. But a conventional IPv4 network works
+with its own addresses: 32-bit IPv4 addresses. Knowing a host’s IP address is
+insufficient for the system to send a frame to that host efficiently on networks
+where hardware addresses are used. The operating system software (i.e., the Ethernet driver) must know the destination’s hardware address to send data directly.
+For TCP/IP networks, the Address Resolution Protocol (ARP) [RFC0826] provides a
+dynamic mapping between IPv4 addresses and the hardware addresses used by
+various network technologies. ARP is used with IPv4 only; IPv6 uses the Neighbor Discovery Protocol, which is incorporated into ICMPv6 (see Chapter 8).
+It is important to note here that the network-layer and link-layer addresses
+are assigned by different authorities. For network hardware, the primary address
+is defined by the manufacturer of the device and is stored in permanent memory within the device, so it does not change. Thus, any protocol suite designed to
+operate with that particular hardware technology must make use of its particular
+types of addresses. This allows network-layer protocols of different protocol suites
+to operate at the same time. On the other hand, the IP address assigned to a network
+
+interface is installed by the user or network administrator and selected by that
+person to meet his or her needs. The IP addresses assigned to a portable device may, for example, be changed when it is moved. IP addresses are typically derived
+from a pool of addresses maintained near the network attachment point and are
+installed when systems are turned on or configured (see Chapter 6). When an Ethernet frame containing an IP datagram is sent from one host on a LAN to another,
+it is the 48-bit Ethernet address that determines to which interface(s) the frame is
+destined.
+Address resolution is the process of discovering the mapping from one address
+to another. For the TCP/IP protocol suite using IPv4, this is accomplished by running the ARP. ARP is a generic protocol, in the sense that it is designed to support mapping between a wide variety of address types. In practice, however, it
+is almost always used to map between 32-bit IPv4 addresses and Ethernet-style
+48-bit MAC addresses. This case, the one specified in [RFC0826], is also the one of
+interest to us. For this chapter, we shall use the terms Ethernet address and MAC
+address interchangeably.
+ARP provides a dynamic mapping from a network-layer address to a corresponding hardware address. We use the term dynamic because it happens automatically and adapts to changes over time without requiring reconfiguration
+by a system administrator. That is, if a host were to have its network interface
+card changed, thereby changing its hardware address (but retaining its assigned
+IP address), ARP would continue to operate properly after some delay. ARP
+operation is normally not a concern of either the application user or the system
+administrator.
+In this section, we enumerate the steps taken in direct delivery, focusing on the
+operation of ARP. Direct delivery takes place when an IP datagram is sent to an
+IP address with the same IP prefix as the sender’s. It plays an important role in
+the general method of forwarding of IP datagrams (see Chapter 5). The following
+list captures the basic operation of direct delivery with IPv4, using the previous
+example:
+1. The application, in this case a Web browser, calls a special function to parse
+the URL to see if it contains a host name. Here it does not, so the application
+uses the 32-bit IPv4 address 10.0.0.1.
+2. The application asks the TCP protocol to establish a connection with 10.0.0.1.
+3. TCP attempts to send a connection request segment to the remote host by
+sending an IPv4 datagram to 10.0.0.1. (We shall see the details of how this is
+done in Chapter 15.)
+4. Because we are assuming that the address 10.0.0.1 is using the same network prefix as our sending host, the datagram can be sent directly to that
+address without going through a router.
+5. Assuming that Ethernet-compatible addressing is being used on the IPv4
+subnet, the sending host must convert the 32-bit IPv4 destination address
+into a 48-bit Ethernet-style address. Using the terminology from [RFC0826],
+a translation is required from the logical Internet address to its corresponding physical hardware address. This is the function of ARP. ARP works in
+its normal form only for broadcast networks, where the link layer is able to
+deliver a single message to all attached network devices. This is an important requirement imposed by the operation of ARP. On non-broadcast networks (sometimes called NBMA for non-broadcast multiple access), other,
+more complex mapping protocols may be required [RFC2332].
+6. ARP sends an Ethernet frame called an ARP request to every host on the
+shared link-layer segment. This is called a link-layer broadcast. We show the
+broadcast domain in Figure 4-1 with a crosshatched box. The ARP request
+contains the IPv4 address of the destination host (10.0.0.1) and seeks an
+answer to the following question: “If you are configured with IPv4 address
+10.0.0.1 as one of your own, please respond to me with your MAC address.”
+7. With ARP, all systems in the same broadcast domain receive ARP requests.
+This includes systems that may not be running the IPv4 or IPv6 protocols at
+all but does not include systems on different VLANs, if they are supported
+(see Chapter 3 for details on VLANs). Provided there exists an attached system using the IPv4 address specified in the request, it alone responds with
+an ARP reply. This reply contains the IPv4 address (for matching with the
+request) and the corresponding MAC address. The reply does not ordinarily use broadcast but is directed only to the sender. The host receiving the
+ARP request also learns of the sender’s IPv4-to-MAC address mapping at
+this time and records it in memory for later use (see Section 4.3).
+8. The ARP reply is then received by the original sender of the request, and
+the datagram that forced the ARP request/reply to be exchanged can now
+be sent.
+%URZVHU
+7&3
+,3Y
+(WKHUQHW
+'ULYHU
+$53
+(WKHUQHW
+'ULYHU
+,3Y
+$53
+6HUYHU
+7&3
+,3Y
+(WKHUQHW
+'ULYHU
+$53
+%URDGFDVW'RPDLQ
+(WKHUQHW
+6HJPHQW
+
+WDUJHWKRVW
+(WKHUQHW
+'ULYHU
+1RQ,3
++RVW :URQJ
++RVW
+4XHULHU
+Figure 4-1 Ethernet hosts in the same broadcast domain. ARP queries are sent using link-layer
+broadcast frames that are received by all hosts. The single host with the assigned
+address responds directly to the requesting host. Non-IP hosts must actively discard
+ARP queries.
+Section 4.3 ARP Cache 169
+9. The sender now sends the datagram directly to the destination host by
+encapsulating it in an Ethernet frame and using the Ethernet address
+learned by the ARP exchange as the destination Ethernet address. Because
+the Ethernet address refers only to the correct destination host, no other
+hosts or routers receive the datagram. Thus, when only direct delivery is
+used, no router is required.
+ARP is used in multi-access link-layer networks running IPv4, where each
+host has its own primary hardware address. Point-to-point links such as PPP (see
+Chapter 3) do not use ARP. When these links are established (normally by action
+of the user or a system boot), the system is told of the addresses in use at each
+end of the link. Because hardware addresses are not involved, there is no need for
+address resolution or ARP.
+In the Ethernet header of the ARP frame shown in Figure 4-2, the first two
+fields contain the destination and source Ethernet addresses. For ARP requests, the
+special Ethernet destination address of ff:ff:ff:ff:ff:ff (all 1 bits) means the broadcast address—all Ethernet interfaces in the same broadcast domain receive these
+frames. The 2-byte Ethernet frame Length or Type field is required to be 0x0806 for
+ARP (requests or replies).
+The first four fields following the Length/Type field specify the types and sizes
+of the final four fields. The values are maintained by the IANA [RFC5494]. The
+adjectives hardware and protocol are used to describe the fields in the ARP packets.
+For example, an ARP request asks for the hardware address (an Ethernet address
+in this case) corresponding to a protocol address (an IPv4 address in this case).
+These adjectives are rarely used outside the ARP context. Rather, the more common terminology for the hardware address is MAC, physical, or link-layer address
+(or Ethernet address when the network in use is based on the IEEE 802.3/Ethernet series of specifications). The Hard Type field specifies the type of hardware
+address. Its value is 1 for Ethernet. The Prot Type field specifies the type of protocol
+address being mapped. Its value is 0x0800 for IPv4 addresses. This is purposely
+the same value as the Type field of an Ethernet frame containing an IPv4 datagram.
+The next two 1-byte fields, Hard Size and Prot Size, specify the sizes, in bytes, of the
+hardware addresses and the protocol addresses. For an ARP request or reply for
+an IPv4 address on an Ethernet they are 6 and 4, respectively. The Op field specifies whether the operation is an ARP request (a value of 1), ARP reply (2), RARP
+request (3), or RARP reply (4). This field is required because the Length/Type field
+is the same for an ARP request and an ARP reply.
+The next four fields that follow are the Sender’s Hardware Address (an Ethernet
+MAC address in this example), the Sender’s Protocol Address (an IPv4 address), the
+Target Hardware (MAC/Ethernet) Address, and the Target Protocol (IPv4) Address.
+Notice that there is some duplication of information: the sender’s hardware
+address is available both in the Ethernet header and in the ARP message. For an
+ARP request, all the fields are filled in except the Target Hardware Address (which is
+set to 0). When a system receives an ARP request directed to it, it fills in its hardware address, swaps the two sender addresses with the two target addresses, sets
+the Op field to 2, and sends the reply.

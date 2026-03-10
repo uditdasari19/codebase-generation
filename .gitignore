@@ -1,0 +1,118 @@
+venv
+.env
+**/__pycache__/
+__pycache__/
+.vscode/
+node_modules/
+PLANNING.md
+TASK.md
+.cursor/
+tests/multimodal_test_output/*
+timemachine_logs/*
+watcher_logs/*
+test_codebase/*
+.semantic_search_cache*
+logs.txt
+build/
+dist/
+tests/ctorust/*
+codebase_output/*
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+Cargo.lock
+# Build outputs
+.next/
+out/
+build
+dist
+/target/
+**/target/
+target/
+
+# Cache
+cache/
+.cache/
+.eslintcache
+
+# Next.js specific
+server/
+static/
+.next/
+app-build-manifest.json
+build-manifest.json
+react-loadable-manifest.json
+trace
+
+# Webpack
+.webpack/
+static/webpack/
+
+# Development artifacts
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# TypeScript
+*.tsbuildinfo
+types/
+
+# Temporary files
+.temp
+.tmp
+
+# Build output
+/release-builds/
+/dist/
+/out/
+
+# Dependencies
+/node_modules/
+
+# Logs
+/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Cache directories
+.npm/
+.eslintcache
+.cache/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor directories and files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Electron specific
+electron/release-builds/
+electron/dist/
+electron/out/
+electron/node_modules/
+electron/timemachine_logs/
+electron/watcher_logs/

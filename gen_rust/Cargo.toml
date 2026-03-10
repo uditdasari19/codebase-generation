@@ -1,0 +1,10 @@
+[package]
+name = "tictactoe"
+version = "0.1.0"
+authors = ["Your Name <you@example.com>"]
+edition = "2021"
+description = "A simple Tic Tac Toe game implemented in Rust."
+license = "MIT"
+repository = "https://github.com/YourUsername/tictactoe"
+
+[dependencies]
